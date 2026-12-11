@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#141110);--soft:light-dark(#F6F1EB,#221D1A);--card:light-dark(#fff,#1C1815);--ink:light-dark(#1F1A17,#F6EFE8);--mut:light-dark(#71675F,#AA9F96);--line:light-dark(#EEE7E0,#302824);--or:#FF5A1F;--or2:#FF7A2E;--lime:#C6F432;--ok:light-dark(#0B8A4A,#5BE08F);--okb:light-dark(#E5F7EC,#16301F);--sh:light-dark(0 6px 22px #4a2a1414,0 6px 22px #0006)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#141110);--soft:light-dark(#F6F1EB,#221D1A);--card:light-dark(#fff,#1C1815);--ink:light-dark(#1F1A17,#F6EFE8);--mut:light-dark(#71675F,#AA9F96);--line:light-dark(#EEE7E0,#302824);--or:#FF5A1F;--or2:#FF7A2E;--lime:#C6F432;--ok:light-dark(#0B8A4A,#5BE08F);--okb:light-dark(#E5F7EC,#16301F);--sh:light-dark(0 6px 22px #4a2a1414,0 6px 22px #0006)}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#0d0b0a;font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);overflow-x:clip}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:left}
@@ -21,7 +21,7 @@ h1{font-size:32px;font-weight:800}h2{font-size:22px;font-weight:800}h3{font-size
 p{margin:0}
 #app{position:relative;width:100%;max-width:430px;height:100dvh;margin:0 auto;overflow:hidden;background:var(--bg)}
 @media(min-width:520px) and (min-height:760px){#app{height:min(100dvh - 32px,900px);margin-top:16px;border-radius:32px;box-shadow:0 30px 80px #000c}}
-#sb{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(96px + env(safe-area-inset-bottom));scrollbar-width:none}
+#sb{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(80px + env(safe-area-inset-bottom));scrollbar-width:none}
 #sb::-webkit-scrollbar{display:none}
 #app.notabs #sb{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #sb.swap>*{animation:up .32s cubic-bezier(.2,.8,.2,1) both}
@@ -83,6 +83,48 @@ p{margin:0}
 .lc .tx small{display:block;color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc{height:5px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.sc i{display:block;height:100%;background:var(--or);border-radius:3px}
 .lc .pr b{font-size:17px}
+/* home limpa */
+.hh{padding:calc(12px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:10px}
+.hh .loc{color:var(--ink)}.hh .loc small{display:block;color:var(--mut);font-size:12px}.hh .loc b{font-size:15px;display:inline}
+.hh .rb{background:var(--soft);color:var(--ink)}
+.s2{margin:4px 16px 0;height:48px;border-radius:12px;background:var(--soft);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--mut);font-size:15px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding:18px 12px 4px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.ct{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut)}
+.ct span{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;transition:transform .15s,box-shadow .2s}
+.ct span svg{width:44px;height:44px}
+.ct.on{color:var(--ink)}.ct.on span{box-shadow:0 0 0 2.5px var(--or)}
+.ct:active span{transform:scale(.93)}
+.bn{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 2px;scrollbar-width:none}.bn::-webkit-scrollbar{display:none}
+.bn>div{flex:none;width:88%;scroll-snap-align:center;border-radius:18px;min-height:132px;position:relative;overflow:hidden;padding:16px 120px 16px 16px;display:flex;flex-direction:column;justify-content:center}
+.bn .p1{background:var(--or);color:#fff}
+.bn .p1 h3{font-family:Unbounded,Inter,sans-serif;font-size:18px;font-weight:800;line-height:1.15}
+.bn .p1 small{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;background:#1F1A17;border-radius:999px;padding:5px 10px;align-self:flex-start}
+.bn .p1 small b{color:var(--lime);font-variant-numeric:tabular-nums}
+.bn .p1 svg.il{position:absolute;right:-6px;bottom:-10px;width:130px;height:130px;animation:none}
+.bn .ad{margin:0;padding:16px;border-radius:18px}
+.h4{display:flex;justify-content:space-between;align-items:center;padding:22px 16px 10px}
+.h4 h3{font-family:Inter,sans-serif;font-size:18px;font-weight:800;letter-spacing:-.2px}
+.h4 small{color:var(--mut);font-size:13px}
+.of{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scrollbar-width:none}.of::-webkit-scrollbar{display:none}
+.oc{flex:none;width:132px}
+.oc .im{position:relative;height:100px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.oc .im svg{width:64px;height:64px}
+.oc .im .off{font-size:11px;padding:3px 7px;left:6px;top:6px;transform:none;border-radius:6px}
+.oc b{display:block;font-size:14px;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oc small{font-size:13px;color:var(--ok);font-weight:700}
+.fl{display:flex;gap:8px;overflow-x:auto;padding:0 16px 6px;scrollbar-width:none}.fl::-webkit-scrollbar{display:none}
+.fl button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+.fl button.on{border-color:var(--or);color:var(--or);background:#FFF1EA}
+.sr{display:flex;gap:14px;align-items:center;width:100%;padding:12px 16px;transition:background .15s}
+.sr:active{background:var(--soft)}
+.sr .lg{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;flex:none;border:1px solid var(--line)}
+.sr .lg svg{width:42px;height:42px}
+.sr .tx{flex:1}
+.sr .tx b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr .tx small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.sr .tx em{font-style:normal;font-size:13px;font-weight:700;color:var(--ok)}
+.sr .tx em s{color:var(--mut);font-weight:500;margin-left:4px}
+.sr .tx i{font-style:normal;color:var(--or);font-weight:700}
 /* botões */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;margin-top:12px;transition:transform .12s,opacity .2s}
 .btn:active{transform:scale(.97)}
@@ -192,11 +234,11 @@ label{display:block;font-size:14px;font-weight:700;margin:18px 0 8px}
 .wel .btn.o{background:#ffffff26;color:#fff}
 .wel .fine{text-align:center;font-size:13px;opacity:.8;margin-top:12px}
 /* abas */
-#tabs{position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:68px;border-radius:24px;background:#1F1A17;display:flex;padding:6px;z-index:600;box-shadow:0 10px 30px #0005}
+#tabs{position:absolute;left:0;right:0;bottom:0;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line);display:flex;z-index:600}
 #app.notabs #tabs{display:none}
-#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:18px;color:#ffffff99;font-size:11px;font-weight:700;position:relative;transition:background .2s,color .2s}
-#tabs button.on{background:var(--or);color:#fff}
-#tabs .bdg{position:absolute;top:6px;right:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:var(--lime);border:2px solid #1F1A17}
+#tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8C837C;font-size:11px;font-weight:600;position:relative}
+#tabs button.on{color:var(--or)}
+#tabs .bdg{position:absolute;top:8px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--or);border:2px solid #fff}
 /* gaveta */
 #scrim{position:absolute;inset:0;background:#0008;z-index:700;opacity:0;pointer-events:none;transition:opacity .25s}
 #drawer{position:absolute;left:0;right:0;bottom:0;background:var(--bg);z-index:710;transform:translateY(105%);transition:transform .32s cubic-bezier(.3,.8,.3,1);padding:10px 20px calc(24px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;max-height:88%;overflow:auto}
@@ -339,20 +381,19 @@ function qr(seed) {
 
 /* ===== consumidor ===== */
 function vHome() {
-  const l = filtered(), hot = [...l].sort((a, b) => pct(b) - pct(a)).slice(0, 4);
-  const res = S.order && S.stage < 2 ? `<button class="lc" data-a="ticket" style="background:var(--okb)"><span class="th" style="background:var(--ok);width:56px;height:56px;color:#fff">${I('ticket')}</span><span class="tx"><b>Sua sacola está reservada</b><small>${esc(S.order.store)} · código ${S.order.code}</small></span><b style="color:var(--ok);padding-right:8px">Ver</b></button>` : '';
-  return `<section class="hero"><div class="bar"><span class="loc">Retirar perto de<b>Centro, Ribeirão Preto</b></span><button class="rb" data-a="newbag" aria-label="Simular notificação">${I('bell')}</button></div>
-  <h1>O melhor das padarias da cidade, até 70% off</h1>
-  <span class="cd"><span class="dot"></span>Retiradas fecham em <b id="cd">${left()}</b></span>
-  <div class="kp"><div><b>${l.length}</b><small>sacolas hoje</small></div><div><b>${l.reduce((a, b) => a + b.left, 0)}</b><small>disponíveis</small></div><div><b>${S.saved ? brl(S.saved) : 'R$ 0'}</b><small>você economizou</small></div></div></section>
-  <div class="srch">${I('search')}Buscar padarias, mercados…</div>
-  <div class="chips">${['Todos', ...TYPES].map(t => `<button class="chip ${S.filter === t ? 'on' : ''}" data-a="filter" data-id="${t}">${t}</button>`).join('')}</div>
-  ${res ? '<div style="height:12px"></div>' + res : ''}
-  ${hot.length ? `<div class="sec"><h3>Maiores descontos</h3><small>Arraste para o lado</small></div><div class="car">${hot.map(bigCard).join('')}</div>` : ''}
-  ${AD}
-  <div class="sec"><h3>Perto de você</h3><small>${l.length} sacolas</small></div>
-  <div class="chips" style="padding-top:0;padding-bottom:12px">${[['dist', 'Mais perto'], ['desc', 'Maior desconto'], ['price', 'Mais barato']].map(x => `<button class="chip ${S.sort === x[0] ? 'on' : ''}" data-a="sort" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>
-  ${l.map(rowCard).join('') || '<p class="empty">Nenhuma sacola disponível agora. Volte mais tarde!</p>'}
+  const l = filtered(), hot = [...l].sort((a, b) => pct(b) - pct(a)).slice(0, 6);
+  const res = S.order && S.stage < 2 ? `<button class="lc" data-a="ticket" style="background:var(--okb);box-shadow:none;margin-top:14px;width:calc(100% - 32px);margin-left:16px"><span class="th" style="background:var(--ok);width:48px;height:48px;color:#fff">${I('ticket')}</span><span class="tx"><b>Sua sacola está reservada</b><small>${esc(S.order.store)} · código ${S.order.code}</small></span><b style="color:var(--ok);padding-right:8px">Ver</b></button>` : '';
+  const cat = (t, c, ic) => `<button class="ct ${S.filter === t ? 'on' : ''}" data-a="filter" data-id="${t}"><span style="background:${c}">${ic}</span>${t}</button>`;
+  return `<div class="hh"><span class="loc" style="flex:1"><small>Retirar perto de</small><b>Centro, Ribeirão Preto</b> ${I('pin').replace('class="ic ', 'style="width:14px;height:14px;color:var(--or);vertical-align:-2px" class="ic ')}</span><button class="rb" data-a="newbag" aria-label="Simular notificação">${I('bell')}</button></div>
+  <div class="s2">${I('search')}Buscar padarias, mercados…</div>
+  ${res}
+  <div class="cats">${cat('Todos', '#FFE3D3', `<svg viewBox="0 0 24 24" style="width:30px;height:30px;color:var(--or)" class="ic">${P.bag}</svg>`)}${TYPES.map(t => cat(t, COL[t], ill(t, ''))).join('')}</div>
+  <div class="bn"><div class="p1"><h3>O melhor das padarias da cidade, até 70% off</h3><small><span class="dot"></span>Fecha em <b id="cd">${left()}</b></small>${ill('Padaria')}</div>${AD}</div>
+  ${hot.length ? `<div class="h4"><h3>Ofertas do dia</h3><small>${l.length} lojas</small></div>
+  <div class="of">${hot.map(b => `<button class="oc" data-a="pick" data-id="${b.id}"><span class="im" style="background:${COL[b.type]}">${ill(b.type, '')}<span class="off">-${pct(b)}%</span></span><b>${esc(b.store)}</b><small>${brl(b.price)}</small></button>`).join('')}</div>` : ''}
+  <div class="h4"><h3>Lojas perto de você</h3></div>
+  <div class="fl">${[['dist', 'Mais perto'], ['desc', 'Maior desconto'], ['price', 'Mais barato']].map(x => `<button class="${S.sort === x[0] ? 'on' : ''}" data-a="sort" data-id="${x[0]}">${x[1]}</button>`).join('')}</div>
+  ${l.map(b => `<button class="sr" data-a="pick" data-id="${b.id}"><span class="lg" style="background:${COL[b.type]}">${ill(b.type, '')}</span><span class="tx"><b>${fav(b.id) ? '♥ ' : ''}${esc(b.store)}</b><small>${STAR} ${String(b.rating).replace('.', ',')} · ${esc(b.type)} · ${fd(hav(me, b))}</small><em>${brl(b.price)}<s>${brl(b.orig)}</s></em>${b.left <= 3 ? ` <small style="display:inline"><i>· restam ${b.left}</i></small>` : ''}</span></button>`).join('') || '<p class="empty">Nenhuma sacola disponível agora. Volte mais tarde!</p>'}
   <div class="pad"><button class="btn o" data-a="newbag">${I('bell')} Simular: nova sacola perto de você</button></div>`;
 }
 function vBag() {
