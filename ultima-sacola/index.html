@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Última Sacola</title>
-<meta name="claude:search" content="Demonstração de aplicativo de celular para comprar sacolas surpresa com sobras de padarias, mercados, restaurantes e confeitarias com desconto no fim do dia. Tem modo consumidor (escolher, pagar no Pix simulado, retirar com código) e modo estabelecimento (publicar sacolas, ver pedidos e valor líquido). Visual laranja vibrante com cartões ilustrados, contagem regressiva e tíquete de retirada, parecido com apps antidesperdício de comida.">
+<meta name="claude:search" content="Demonstração de aplicativo de celular para comprar sacolas surpresa de produtos do dia de padarias, mercados, restaurantes e confeitarias com desconto no fim do dia. Tem modo consumidor (escolher, pagar no Pix simulado, retirar com código) e modo estabelecimento (publicar sacolas, ver pedidos e valor líquido). Visual laranja vibrante com cartões ilustrados, contagem regressiva e tíquete de retirada, parecido com apps antidesperdício de comida.">
 <meta name="theme-color" content="#FF5A1F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -264,12 +264,12 @@ const WINS = [['18:00', '19:00'], ['19:00', '20:00'], ['20:00', '21:00']];
 const SAMPLE = [
   ['Padaria Pão Quente', 'Padaria', 'Sacola surpresa de pães e salgados', 'Pães franceses, folhados e salgados do dia. Surpresa na mistura!', 30, 9.9, 4, 0, 4.8],
   ['Mercado Bom Preço', 'Mercado', 'Sacola de hortifrúti', 'Frutas, legumes e verduras fora do padrão de beleza, mas ótimos.', 40, 12, 6, 1, 4.5],
-  ['Sabor da Vila', 'Restaurante', 'Marmita do dia', 'Prato executivo que sobrou do almoço-jantar: arroz, feijão, mistura e salada.', 28, 11.9, 3, 1, 4.9],
+  ['Sabor da Vila', 'Restaurante', 'Marmita do dia', 'Prato executivo feito hoje: arroz, feijão, mistura e salada.', 28, 11.9, 3, 1, 4.9],
   ['Doce Dia Confeitaria', 'Confeitaria', 'Caixa de doces e bolos', 'Fatias de bolo, brigadeiros e tortas do dia.', 36, 13.9, 2, 2, 4.7],
   ['Padaria Central', 'Padaria', 'Sacola de pães e frios', 'Pães, queijo e presunto fatiado perto do vencimento.', 32, 10.9, 5, 0, 4.4],
   ['Super Ribeirão', 'Mercado', 'Sacola de laticínios', 'Iogurtes, queijos e leite com validade próxima.', 45, 14.9, 7, 1, 4.6],
-  ['Cantina da Nona', 'Restaurante', 'Massas e lasanha', 'Porções de lasanha e massas que sobraram do dia.', 34, 12.9, 4, 2, 4.8],
-  ['Padoca da Esquina', 'Padaria', 'Sacola surpresa', 'Pães, bolos e o que mais tiver sobrado!', 25, 8.9, 8, 1, 4.3]
+  ['Cantina da Nona', 'Restaurante', 'Massas e lasanha', 'Porções de lasanha e massas artesanais feitas hoje.', 34, 12.9, 4, 2, 4.8],
+  ['Padoca da Esquina', 'Padaria', 'Sacola surpresa', 'Pães, bolos e as delícias da vitrine de hoje.', 25, 8.9, 8, 1, 4.3]
 ];
 function rnd(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 function hav(a, b) { const R = 6371000, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dg = r(b.lng - a.lng); const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
@@ -342,7 +342,7 @@ function vHome() {
   const l = filtered(), hot = [...l].sort((a, b) => pct(b) - pct(a)).slice(0, 4);
   const res = S.order && S.stage < 2 ? `<button class="lc" data-a="ticket" style="background:var(--okb)"><span class="th" style="background:var(--ok);width:56px;height:56px;color:#fff">${I('ticket')}</span><span class="tx"><b>Sua sacola está reservada</b><small>${esc(S.order.store)} · código ${S.order.code}</small></span><b style="color:var(--ok);padding-right:8px">Ver</b></button>` : '';
   return `<section class="hero"><div class="bar"><span class="loc">Retirar perto de<b>Centro, Ribeirão Preto</b></span><button class="rb" data-a="newbag" aria-label="Simular notificação">${I('bell')}</button></div>
-  <h1>Comida boa do dia, até 70% mais barata</h1>
+  <h1>O melhor das padarias da cidade, até 70% off</h1>
   <span class="cd"><span class="dot"></span>Retiradas fecham em <b id="cd">${left()}</b></span>
   <div class="kp"><div><b>${l.length}</b><small>sacolas hoje</small></div><div><b>${l.reduce((a, b) => a + b.left, 0)}</b><small>disponíveis</small></div><div><b>${S.saved ? brl(S.saved) : 'R$ 0'}</b><small>você economizou</small></div></div></section>
   <div class="srch">${I('search')}Buscar padarias, mercados…</div>
@@ -361,11 +361,11 @@ function vBag() {
   <div class="pad" style="padding-top:18px"><p style="color:var(--mut);font-weight:600;font-size:14px">${esc(b.type)} · ${STAR} ${String(b.rating).replace('.', ',')}</p><h2 style="margin-top:4px">${esc(b.store)}</h2><p style="font-size:16px;margin-top:4px">${esc(b.title)}</p>
   <div class="tags"><span class="tag">${I('pin')}${fd(d)} · ${eta(d)}</span><span class="tag">${I('clock')}Hoje ${b.win[0]}–${b.win[1]}</span><span class="tag" style="background:#FFE8DC;color:#B83A0C">${I('bag')}Restam ${b.left}</span></div>
   <p style="line-height:1.5">${esc(b.desc)}</p>
-  <div class="note">${I('info')}<span>É uma sacola surpresa: o conteúdo varia conforme o que sobrou. Valor de mercado a partir de ${brl(b.orig)}.</span></div>
+  <div class="note">${I('info')}<span>É uma sacola surpresa: o conteúdo é uma seleção dos produtos fresquinhos do dia. Valor de mercado a partir de ${brl(b.orig)}.</span></div>
   ${stepper('q', q + (q > 1 ? ' sacolas' : ' sacola'))}
   <div class="kv"><span>Preço normal</span><s>${brl(b.orig * q)}</s></div>
   <div class="kv"><span>Você paga</span><b>${brl(b.price * q)}</b></div>
-  <div class="eco">${I('leaf')}Você economiza ${brl((b.orig - b.price) * q)} e salva comida do lixo</div></div>
+  <div class="eco">${I('leaf')}Você economiza ${brl((b.orig - b.price) * q)} no achado do dia</div></div>
   <div class="cta"><button class="btn or" data-a="topay">Reservar por ${brl(b.price * q)}</button></div>`;
 }
 function vPay() {
@@ -390,17 +390,17 @@ function vTicket() {
 }
 function vRate() {
   return `<div class="pad" style="text-align:center"><svg class="okc" viewBox="0 0 72 72"><circle cx="36" cy="36" r="34"/><path d="M22 37l10 10 18-20"/></svg>
-  <h1>Bom apetite!</h1><p style="color:var(--mut);margin-top:8px">Você salvou comida do lixo hoje e economizou <b style="color:var(--ok)">${brl(S.order.orig - S.order.total)}</b>.</p>
+  <h1>Bom apetite!</h1><p style="color:var(--mut);margin-top:8px">Escolha inteligente! Você economizou <b style="color:var(--ok)">${brl(S.order.orig - S.order.total)}</b>.</p>
   <p style="margin-top:22px;font-weight:700">Como foi a sacola?</p>
   <div class="stars">${[1, 2, 3, 4, 5].map(i => `<button data-a="star" data-id="${i}" class="${S.stars >= i ? 'on' : ''}" aria-label="${i} estrelas">${I('star', 'f')}</button>`).join('')}</div>
   <button class="btn or" data-a="done">${S.stars ? 'Enviar avaliação' : 'Pular'}</button></div>`;
 }
 function vWelcome() {
   return `<div class="wel">${ill('Padaria')}
-  <h1>Última Sacola</h1><p class="lead">Comida boa que sobrou no fim do dia, por muito menos.</p>
+  <h1>Última Sacola</h1><p class="lead">Produtos fresquinhos das melhores padarias, mercados e restaurantes, com até 70% off. Todo dia, perto de você.</p>
   <div class="how"><div><span class="n">1</span><span><b>Escolha uma sacola</b><small>Padarias, restaurantes e mercados perto de você, com até 70% de desconto.</small></span></div>
   <div><span class="n">2</span><span><b>Pague no Pix e receba um código</b><small>A sacola fica reservada só para você.</small></span></div>
-  <div><span class="n">3</span><span><b>Retire e evite desperdício</b><small>Mostre o código no horário combinado.</small></span></div></div>
+  <div><span class="n">3</span><span><b>Retire e aproveite</b><small>Mostre o código no horário combinado.</small></span></div></div>
   <button class="btn li" data-a="start" data-id="cons" style="margin-top:20px">Quero comprar sacolas</button>
   <button class="btn o" data-a="start" data-id="store">Sou um estabelecimento</button>
   <p class="fine">Demonstração: nada é cobrado de verdade.</p></div>`;
@@ -408,7 +408,7 @@ function vWelcome() {
 function vHist() {
   const q = S.hist.reduce((a, o) => a + o.q, 0), kg = q * .8;
   const leaf = '<svg viewBox="0 0 24 24"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z" fill="#C6F432"/><path d="M5 19l7-7" stroke="#0F5132" stroke-width="2"/></svg>';
-  return `<section class="hero imp"><h1 style="margin-top:6px">Seu impacto</h1><p style="opacity:.9;margin-top:6px">Cada sacola é comida que não foi para o lixo.</p>
+  return `<section class="hero imp"><h1 style="margin-top:6px">Seu impacto</h1><p style="opacity:.9;margin-top:6px">Economia inteligente que ainda faz bem ao planeta.</p>
   <div class="kp"><div><b>${q}</b><small>sacolas salvas</small></div><div><b>${kg.toFixed(1).replace('.', ',')} kg</b><small>de comida</small></div><div><b>${brl(S.saved)}</b><small>economizados</small></div></div>
   <p style="margin-top:12px;font-size:14px;opacity:.9">≈ ${(kg * 2.5).toFixed(1).replace('.', ',')} kg de CO₂ evitados (estimativa)</p>
   ${q ? `<div class="tree">${leaf.repeat(Math.min(q, 30))}</div>` : ''}</section>
@@ -422,17 +422,17 @@ function vDash() {
   const m = S.my, ord = S.orders;
   return `<section class="hero dk"><div class="bar"><span class="loc">Painel do estabelecimento (exemplo)<b>Padaria Pão Quente</b></span><span class="cd" style="margin:0;background:#ffffff1f"><span class="dot"></span>Aberto</span></div>
   <p style="opacity:.8;font-size:14px">Você recebeu hoje (80%)</p><div class="earn">${brl(S.earn)}</div>
-  <div class="kp"><div><b>${S.sold}</b><small>sacolas vendidas</small></div><div><b>${brl(S.earn / (1 - FEE) * FEE)}</b><small>taxa da plataforma</small></div><div><b>${(S.sold * .8).toFixed(1).replace('.', ',')} kg</b><small>salvos do lixo</small></div></div></section>
+  <div class="kp"><div><b>${S.sold}</b><small>sacolas vendidas</small></div><div><b>${brl(S.earn / (1 - FEE) * FEE)}</b><small>taxa da plataforma</small></div><div><b>${(S.sold * .8).toFixed(1).replace('.', ',')} kg</b><small>de desperdício evitado</small></div></div></section>
   <div class="pub">${m ? `<div style="display:flex;gap:12px;align-items:center"><span class="th" style="background:${COL[m.type]};width:64px;height:64px">${ill(m.type, '')}</span><span class="tx" style="flex:1"><b>${esc(m.title)}</b><small style="display:block;color:var(--mut);font-size:13px">${brl(m.price)} · retirada ${m.win[0]}–${m.win[1]}</small></span></div>
     <div class="prog"><i style="width:${(m.total - m.left) / m.total * 100}%"></i></div><p style="font-size:13px;color:var(--mut)">${m.total - m.left} de ${m.total} vendidas · restam ${m.left}</p>
-    <button class="btn o" data-a="sim-order" ${m.left ? '' : 'disabled'}>Simular: chegou um pedido</button>` : `<div class="note" style="margin:0">${I('info')}<span>Você ainda não publicou sacolas hoje. Publique o que sobrou e ganhe em cima do que iria para o lixo.</span></div>`}
+    <button class="btn o" data-a="sim-order" ${m.left ? '' : 'disabled'}>Simular: chegou um pedido</button>` : `<div class="note" style="margin:0">${I('info')}<span>Você ainda não publicou sacolas hoje. Transforme o estoque do fim do dia em receita e novos clientes.</span></div>`}
   <button class="btn or" data-a="new">${m ? 'Publicar outra sacola' : 'Publicar sacola de hoje'}</button>${m ? '<button class="lnk" data-a="close">Encerrar sacolas de hoje</button>' : ''}</div>
   <div class="sec"><h3>Pedidos</h3><small>${ord.length} hoje</small></div>
   ${ord.length ? `<div class="box">${ord.map(o => `<button class="row" data-a="order" data-id="${o.id}"><span class="av2">${esc(o.name.split(' ').map(w => w[0]).join(''))}</span><span class="tx"><b>${esc(o.name)}</b><small>${o.q}× sacola · código ${o.code}</small></span><span class="pr"><b style="font-size:15px;color:var(--ok)">${brl(net(o.total))}</b><span class="pill ${o.done ? 'ok' : ''}">${o.done ? 'Entregue' : 'Aguardando'}</span></span></button>`).join('')}</div>` : '<p class="empty">Nenhum pedido ainda.</p>'}${AD}`;
 }
 function vNew() {
   const f = S.form;
-  return `${top('dash', 'Nova sacola')}<div class="pad"><p style="color:var(--mut)">Defina o que sobrou e o preço</p>
+  return `${top('dash', 'Nova sacola')}<div class="pad"><p style="color:var(--mut)">Monte a oferta do dia e defina o preço</p>
   <div style="display:grid;place-items:center;height:120px;border-radius:24px;margin-top:12px;background:${COL[f.type]}">${ill(f.type, '').replace('<svg ', '<svg style="width:90px;height:90px" ')}</div>
   <label>Tipo de estabelecimento</label><div class="chips w">${TYPES.map(t => `<button class="chip ${f.type === t ? 'on' : ''}" data-a="ftype" data-id="${t}">${t}</button>`).join('')}</div>
   <label>Quantidade de sacolas</label>${stepper('fq', f.qty)}
@@ -512,7 +512,7 @@ function act(a, id) {
     case 'fp+': f.price = Math.min(f.orig, +(f.price + 1).toFixed(2)); draw(); break;
     case 'fp-': f.price = Math.max(3, +(f.price - 1).toFixed(2)); draw(); break;
     case 'fwin': f.w = +id; draw(); break;
-    case 'publish': bags = bags.filter(x => x.id !== 'mybag'); S.my = { id: 'mybag', store: 'Padaria Pão Quente', type: f.type, desc: 'Sacola surpresa com o que sobrou hoje.', orig: f.orig, rating: 4.8, ...around(me, 120, 1.2), title: f.type === 'Padaria' ? 'Sacola surpresa de pães' : f.type === 'Restaurante' ? 'Marmita do dia' : f.type === 'Mercado' ? 'Sacola de hortifrúti' : 'Caixa de doces', price: f.price, total: f.qty, left: f.qty, win: WINS[f.w] }; bags.push(S.my); go('dash'); toast('Sacolas publicadas! Já aparecem no modo Consumidor.'); break;
+    case 'publish': bags = bags.filter(x => x.id !== 'mybag'); S.my = { id: 'mybag', store: 'Padaria Pão Quente', type: f.type, desc: 'Sacola surpresa com uma seleção dos produtos de hoje.', orig: f.orig, rating: 4.8, ...around(me, 120, 1.2), title: f.type === 'Padaria' ? 'Sacola surpresa de pães' : f.type === 'Restaurante' ? 'Marmita do dia' : f.type === 'Mercado' ? 'Sacola de hortifrúti' : 'Caixa de doces', price: f.price, total: f.qty, left: f.qty, win: WINS[f.w] }; bags.push(S.my); go('dash'); toast('Sacolas publicadas! Já aparecem no modo Consumidor.'); break;
     case 'sim-order': { const m = S.my; if (!m || !m.left) break; const q = Math.min(m.left, 1 + Math.floor(Math.random() * 2)); m.left -= q;
       S.orders.unshift({ id: 'o' + Date.now(), name: NAMES[Math.floor(Math.random() * NAMES.length)], q, total: m.price * q, code: code4(), done: false }); S.sold += q; S.earn += net(m.price * q); draw(); toast('Novo pedido recebido!'); break; }
     case 'order': S.oid = id; S.typed = ''; go('order'); break;
