@@ -293,7 +293,7 @@ const code4 = () => Array.from({ length: 4 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[M
 /* dados fictícios */
 const R = rnd(7), me = { ...RP };
 const ests = ESTS.map((e, i) => ({ id: 'e' + i, name: e[0], cat: e[1], rating: e[2], addr: e[3], ...around(RP, 200 + R() * 1100, R() * 6.283) }));
-ests.unshift({ id: 'me', name: 'Barbearia do Zé (você)', cat: 'Barbearia', rating: 4.8, addr: 'Av. Independência, 1200', ...around(RP, 350, 1.2) });
+ests.unshift({ id: 'me', name: 'Barbearia do Zé', cat: 'Barbearia', rating: 4.8, addr: 'Av. Independência, 1200', ...around(RP, 350, 1.2) });
 ests.splice(1, 1);
 let sid = 0, slots = [];
 const E = id => ests.find(e => e.id === id);
