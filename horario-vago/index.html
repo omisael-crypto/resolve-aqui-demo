@@ -812,7 +812,17 @@ label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
 .stars button.on{color:#f5a623;transform:scale(1.1)}
 .btn .spin{flex:none}
 .ad{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px;border:1px dashed #bbb;border-radius:14px;background:var(--g1)}.ad .tg{font-size:10px;font-weight:700;color:var(--g3);border:1px solid #ccc;border-radius:4px;padding:1px 4px}.ad b{display:block;font-size:14px}.ad small{color:var(--g3)}
-</style><style>#map{background:#e8e8e8 repeating-linear-gradient(0deg,#0000 0 63px,#d9d9d9 63px 64px),repeating-linear-gradient(90deg,#0000 0 63px,#d9d9d9 63px 64px)}</style></head>
+</style><style>#map{background:#e8e8e8 repeating-linear-gradient(0deg,#0000 0 63px,#d9d9d9 63px 64px),repeating-linear-gradient(90deg,#0000 0 63px,#d9d9d9 63px 64px)}</style><style id="nomap">
+/* sem mapa: tela de lista/cards */
+#app{background:#f1f1f1}
+#map,#loc,#cpin,.grab{display:none!important}
+#map{display:block!important;visibility:hidden;pointer-events:none}
+#top{z-index:700}
+#sheet{top:calc(72px + env(safe-area-inset-top));border-radius:22px 22px 0 0;box-shadow:0 -2px 12px #0002;padding-top:16px;display:flex;flex-direction:column}
+#chips:not(:empty)~#sheet{top:calc(116px + env(safe-area-inset-top))}
+#sb{max-height:none!important;flex:1;overflow:auto}
+</style>
+</head>
 <body>
 <div id="app">
   <div id="map"></div>
