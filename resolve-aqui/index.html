@@ -931,6 +931,17 @@ label{color:var(--ink)}
 .join .go{height:36px;padding:0 14px;border-radius:12px;background:var(--ink);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
 .free{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:16px;background:#E3F8EE;color:#065F3B;font-size:13px;line-height:1.35}
 .free .ic{color:#0A8A50}
+/* categorias novas e destaque */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ft{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:#fff;border:1px solid var(--g2);border-radius:20px;padding:14px;box-shadow:0 2px 0 #0e17260a}
+.ft .ico{width:46px;height:46px;border-radius:15px;margin-bottom:6px;background:var(--t,#FFE9DE);color:var(--c,var(--or))}
+.ft b{font-size:15px;color:var(--ink);font-weight:800}
+.ft small{font-size:12px;color:var(--g3);line-height:1.25}
+.ft:active{background:var(--t)}
+.ft[data-v="Faz-tudo"]{--c:#FF5B1F;--t:#FFE9DE}.ft[data-v="Limpeza"]{--c:#0D9488;--t:#D2F6F0}.ft[data-v="Banho e tosa"]{--c:#2563EB;--t:#DCE8FF}.ft[data-v="Passeio pet"]{--c:#16A34A;--t:#DCF7E4}
+.more{display:block;width:100%;margin-top:10px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--g2);font-weight:700;color:var(--ink);font-size:14px}
+.cat[data-v="Faz-tudo"]{--c:#FF5B1F;--t:#FFE9DE}.cat[data-v="Elétrica"]{--c:#CA8A04;--t:#FEF3C7}.cat[data-v="Mudança"]{--c:#0369A1;--t:#E0F2FE}.cat[data-v="Aulas"]{--c:#9333EA;--t:#F3E8FF}.cat[data-v="Banho e tosa"]{--c:#2563EB;--t:#DCE8FF}.cat[data-v="Passeio pet"]{--c:#16A34A;--t:#DCF7E4}
+button.ad{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
 </style>
 </head>
 <body>
@@ -980,19 +991,35 @@ const P = {
   nav: '<path d="M12 3l7 17-7-4-7 4z"/>',
   paint: '<rect x="4" y="4" width="13" height="5" rx="1.5"/><path d="M17 6.5h2.5v4.5H11v3.5M11 14.5v5.5"/>',
   brick: '<rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M3.5 9.7h17M3.5 14.3h17M10 5v4.7M15 9.7v4.6M8 14.3V19"/>',
-  leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7"/>'
+  leaf: '<path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14zM5 19l7-7"/>',
+  paw: '<circle cx="6.5" cy="11" r="1.9"/><circle cx="10" cy="6.8" r="1.9"/><circle cx="14" cy="6.8" r="1.9"/><circle cx="17.5" cy="11" r="1.9"/><path d="M12 12c-3 0-5.5 3-5.5 5.2 0 1.6 1.4 2.3 3 2.3 1 0 1.6-.4 2.5-.4s1.5.4 2.5.4c1.6 0 3-.7 3-2.3C17.5 15 15 12 12 12z"/>',
+  drop: '<path d="M12 3.5s6 6.2 6 10.5a6 6 0 0 1-12 0c0-4.3 6-10.5 6-10.5z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2 2.2"/>',
+  bolt: '<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>',
+  truck: '<path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3v3.5h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
+  book: '<path d="M4 5.5h6.5A1.5 1.5 0 0 1 12 7v12a1.5 1.5 0 0 0-1.5-1.5H4zM20 5.5h-6.5A1.5 1.5 0 0 0 12 7v12a1.5 1.5 0 0 1 1.5-1.5H20z"/>',
+  tbox: '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V8M3.5 13h17M11 13v2h2v-2"/>'
 };
 const I = (n, c) => `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const STAR = '<svg class="ic f" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg>';
-const CATS = ['Pintura', 'Pedreiro', 'Montagem', 'Reparos', 'Limpeza', 'Jardinagem', 'Compras', 'Retirada', 'Outros'];
-const CI = { Pintura: 'paint', Pedreiro: 'brick', Jardinagem: 'leaf', Montagem: 'hammer', Compras: 'bag', Retirada: 'box', Limpeza: 'spark', Reparos: 'wrench', Outros: 'dots' };
-const BASE = { Pintura: 250, Pedreiro: 300, Jardinagem: 120, Montagem: 120, Compras: 50, Retirada: 40, Limpeza: 200, Reparos: 100, Outros: 80 };
-const EX = { Pintura: 'Ex.: pintar sala e 2 quartos', Pedreiro: 'Ex.: levantar muro de 3 metros', Jardinagem: 'Ex.: cortar grama e podar árvore', Montagem: 'Ex.: montar guarda-roupa de 6 portas', Compras: 'Ex.: comprar 12 itens no mercado', Retirada: 'Ex.: buscar uma encomenda no Centro', Limpeza: 'Ex.: limpeza de apartamento 60 m²', Reparos: 'Ex.: trocar chuveiro elétrico', Outros: 'Descreva o que você precisa' };
-const PEOPLE = [
-  { name: 'João Montador', rating: 4.9, jobs: 212, ver: true, msg: 'Mais de 200 serviços. Garantia no serviço.', k: .75 },
-  { name: 'Marcos Silva', rating: 4.6, jobs: 48, ver: false, msg: 'Faço hoje à tarde, levo as ferramentas.', k: .6 },
-  { name: 'Carlos Eduardo', rating: 4.7, jobs: 96, ver: true, msg: 'Posso ir em 30 minutos.', k: .9 }
-];
+const CATS = ['Faz-tudo', 'Reparos', 'Limpeza', 'Banho e tosa', 'Passeio pet', 'Pintura', 'Pedreiro', 'Montagem', 'Jardinagem', 'Elétrica', 'Mudança', 'Compras', 'Retirada', 'Aulas', 'Outros'];
+const FEAT = [['Faz-tudo', 'Pequenos serviços em casa'], ['Limpeza', 'Faxina e diarista'], ['Banho e tosa', 'Seu pet limpinho'], ['Passeio pet', 'Passeio com o cachorro']];
+const CI = { 'Faz-tudo': 'tbox', Reparos: 'wrench', Limpeza: 'spark', 'Banho e tosa': 'drop', 'Passeio pet': 'paw', Pintura: 'paint', Pedreiro: 'brick', Montagem: 'hammer', Jardinagem: 'leaf', 'Elétrica': 'bolt', 'Mudança': 'truck', Compras: 'bag', Retirada: 'box', Aulas: 'book', Outros: 'dots' };
+const BASE = { 'Faz-tudo': 120, Reparos: 100, Limpeza: 200, 'Banho e tosa': 70, 'Passeio pet': 35, Pintura: 250, Pedreiro: 300, Montagem: 120, Jardinagem: 120, 'Elétrica': 130, 'Mudança': 250, Compras: 50, Retirada: 40, Aulas: 60, Outros: 80 };
+const EX = { 'Faz-tudo': 'Ex.: pendurar quadros e consertar a porta', Reparos: 'Ex.: trocar chuveiro elétrico', Limpeza: 'Ex.: limpeza de apartamento 60 m²', 'Banho e tosa': 'Ex.: banho e tosa de um shih-tzu, em casa', 'Passeio pet': 'Ex.: passear com meu cachorro 40 min por dia', Pintura: 'Ex.: pintar sala e 2 quartos', Pedreiro: 'Ex.: levantar muro de 3 metros', Montagem: 'Ex.: montar guarda-roupa de 6 portas', Jardinagem: 'Ex.: cortar grama e podar árvore', 'Elétrica': 'Ex.: instalar 3 tomadas e um ventilador', 'Mudança': 'Ex.: carreto de geladeira e fogão', Compras: 'Ex.: comprar 12 itens no mercado', Retirada: 'Ex.: buscar uma encomenda no Centro', Aulas: 'Ex.: aula de reforço de matemática', Outros: 'Descreva o que você precisa' };
+const GRP = {
+  pet: [['Camila Pet Care', 'Atendo em casa, levo tudo. Já cuidei de mais de 100 cachorros.'], ['Bruno Andrade', 'Tenho experiência com cães grandes e pequenos. Mando fotos.'], ['Rafaela Souza', 'Posso ir hoje ainda. Carinho e paciência com o seu pet.']],
+  casa: [['Ana Paula Lima', 'Levo meus produtos. Capricho e pontualidade.'], ['Lúcia Ferreira', 'Mais de 10 anos de experiência. Posso ir hoje.'], ['Patrícia Alves', 'Trabalho com referências. Posso começar já.']],
+  geral: [['João Silva', 'Mais de 200 serviços. Garantia no serviço.'], ['Marcos Oliveira', 'Faço hoje à tarde, levo as ferramentas.'], ['Carlos Eduardo', 'Posso ir em 30 minutos.']]
+};
+const peopleFor = c => { const g = GRP[c === 'Banho e tosa' || c === 'Passeio pet' ? 'pet' : c === 'Limpeza' || c === 'Aulas' ? 'casa' : 'geral']; const base = [[4.9, 212, true, .75], [4.6, 48, false, .6], [4.7, 96, true, .9]]; return g.map((p, i) => ({ name: p[0], msg: p[1], rating: base[i][0], jobs: base[i][1], ver: base[i][2], k: base[i][3] })); };
+/* anunciantes (lojas): aparecem como anúncio, nunca como prestador */
+const ADS = {
+  pet: ['Pet Shop Amigo Fiel', '10% de desconto em ração e petiscos para quem usa o Resolve Aqui', 'paw'],
+  obra: ['Casa & Obra Materiais', 'Tintas, ferramentas e cimento com entrega no mesmo dia', 'tbox'],
+  casa: ['Mercado Bom Preço', 'Produtos de limpeza com 15% de desconto', 'spark'],
+  geral: ['Sua loja aqui', 'Anuncie para quem está procurando serviço perto de você', 'bag']
+};
+const adKey = c => c === 'Banho e tosa' || c === 'Passeio pet' ? 'pet' : ['Faz-tudo', 'Reparos', 'Pintura', 'Pedreiro', 'Montagem', 'Elétrica', 'Jardinagem'].includes(c) ? 'obra' : c === 'Limpeza' ? 'casa' : 'geral';
 const REQS = [
   ['Pintar sala e corredor', 'Pintura', 'Tinta já comprada, paredes sem mofo. 2 demãos.', 350],
   ['Levantar muro de 3 metros no quintal', 'Pedreiro', 'Material no local. Preciso de pedreiro com experiência.', 600],
@@ -1002,7 +1029,14 @@ const REQS = [
   ['Trocar chuveiro elétrico', 'Reparos', 'Chuveiro novo já comprado.', 80],
   ['Comprar itens no mercado para idosa', 'Compras', 'Lista de 12 itens, entrega em casa.', 50],
   ['Limpeza pós-obra de apartamento 60 m²', 'Limpeza', 'Apartamento vazio, 2 quartos.', 300],
-  ['Instalar prateleiras na sala', 'Montagem', '4 prateleiras. Furadeira por conta do prestador.', 90]
+  ['Instalar prateleiras na sala', 'Montagem', '4 prateleiras. Furadeira por conta do prestador.', 90],
+  ['Pendurar quadros e consertar porta do armário', 'Faz-tudo', 'Serviços pequenos, umas 2 horas de trabalho.', 140],
+  ['Banho e tosa para shih-tzu', 'Banho e tosa', 'Cachorro dócil, pode ser aqui em casa.', 80],
+  ['Passear com cachorro 40 min, 3x por semana', 'Passeio pet', 'Labrador de 4 anos, muito tranquilo.', 35],
+  ['Faxina semanal em casa de 3 quartos', 'Limpeza', 'Toda sexta-feira de manhã.', 180],
+  ['Instalar 3 tomadas e um ventilador de teto', 'Elétrica', 'Material já comprado.', 160],
+  ['Carreto de geladeira e fogão', 'Mudança', 'Mesmo bairro, 2º andar sem elevador.', 220],
+  ['Aula de reforço de matemática (6º ano)', 'Aulas', 'Duas vezes por semana, em casa.', 70]
 ];
 const ini = n => n.split(' ').map(w => w[0]).slice(0, 2).join('');
 
@@ -1018,7 +1052,7 @@ function build(c) {
   provs = Array.from({ length: 10 }, (_, i) => ({ id: 'v' + i, cat: CATS[i % CATS.length], ...around(c, 150 + R() * 800, R() * 6.283) }));
   reqs = REQS.map((q, i) => ({ id: 'q' + i, title: q[0], cat: q[1], desc: q[2], budget: q[3], taken: false, when: i % 3 === 0 ? 'hoje' : 'semana', ...around(c, 200 + R() * 900, R() * 6.283) }));
 }
-const S = { mode: 'cli', view: 'home', cat: null, desc: '', budget: 100, offers: [], searching: false, oid: null, job: null, phase: '', paying: false, stars: 0, filter: 'Todos', rid: null, bid: 0, earn: 180, count: 7, sent: 0, code: '', photo: '', when: 'semana' };
+const S = { all: false, mode: 'cli', view: 'home', cat: null, desc: '', budget: 100, offers: [], searching: false, oid: null, job: null, phase: '', paying: false, stars: 0, filter: 'Todos', rid: null, bid: 0, earn: 180, count: 7, sent: 0, code: '', photo: '', when: 'semana' };
 const KEY = 'resolveaqui.v1';
 const SV = { prof: { name: '', phone: '', skills: [], only: false }, hist: [] };
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(SV, d.SV || {}); S.earn = d.earn ?? S.earn; S.count = d.count ?? S.count; S.sent = d.sent ?? 0; } } catch (e) { }
@@ -1082,15 +1116,17 @@ const back = (a, t, id) => `<button class="back" data-a="${a}" ${id ? `data-id="
 const stepBar = k => `<div class="step">${['Aceita', 'A caminho', 'No local', 'Fim'].map((t, i) => `<div class="${i <= k ? 'on' : ''}"><i></i>${t}${i < 3 ? '<u></u>' : ''}</div>`).join('')}</div>`;
 const person = (o, small) => `<span class="av2">${ini(o.name)}</span><span class="tx"><b>${esc(o.name)}${o.ver ? ' <span class="vf">' + I('shield') + '</span>' : ''}</b><small>${STAR} ${String(o.rating).replace('.', ',')} · ${o.jobs} serviços${small ? ' · ' + small : ''}</small></span>`;
 
-const AD = `<div class="ad"><span class="ico">${I('spark')}</span><span class="tx"><span class="tg">ANÚNCIO</span><b>Sua loja de tintas aqui</b><small>Espaço para anunciantes da região (exemplo)</small></span></div>`;
+const adFor = c => { const a = ADS[adKey(c)]; return `<button class="ad" data-a="ad"><span class="ico">${I(a[2])}</span><span class="tx"><span class="tg">ANÚNCIO</span><b>${a[0]}</b><small>${a[1]}</small></span></button>`; };
 function vHome() {
   return `<div class="hero"><span class="eyebrow"><i></i>${provs.length} prestadores online agora</span>
   <h1>Precisou?<br><em>Resolve aqui.</em></h1><p class="l">Você diz quanto quer pagar e quem está perto manda proposta em minutos.</p>
-  <label class="srch">${I('search')}<input id="q" placeholder="Ex.: pintar a sala, montar armário" autocomplete="off" enterkeyhint="go"><span>Pedir</span></label></div>
+  <label class="srch">${I('search')}<input id="q" placeholder="Ex.: faxina, banho no pet..." autocomplete="off" enterkeyhint="go"><span>Pedir</span></label></div>
   <div class="how"><div><b>1</b><span>Peça</span><small>e diga seu preço</small></div><div><b>2</b><span>Escolha</span><small>a melhor proposta</small></div><div><b>3</b><span>Pague no fim</span><small>só depois de pronto</small></div></div>
-  <div class="sec">Categorias<small>toque para pedir</small></div>
-  <div class="grid">${CATS.map(c => `<button class="cat" data-a="cat" data-v="${c}"><span class="ico">${I(CI[c])}</span><b>${c}</b></button>`).join('')}</div>
-  <button class="join" data-a="mode" data-v="pro"><span class="ico">${I('wrench')}</span><span class="tx"><b>É faz-tudo ou marido de aluguel?</b><small>Entrar é grátis. Você só paga a comissão quando fecha um serviço.</small></span><span class="go">Quero</span></button>${AD}`;
+  <div class="sec">O que você precisa?<small>toque para pedir</small></div>
+  <div class="feat">${FEAT.map(f => `<button class="ft" data-a="cat" data-v="${f[0]}"><span class="ico">${I(CI[f[0]])}</span><b>${f[0]}</b><small>${f[1]}</small></button>`).join('')}</div>
+  <button class="more" data-a="all">${S.all ? 'Mostrar menos' : 'Ver todas as categorias'}</button>
+  ${S.all ? `<div class="grid">${CATS.filter(c => !FEAT.some(f => f[0] === c)).map(c => `<button class="cat" data-a="cat" data-v="${c}"><span class="ico">${I(CI[c])}</span><b>${c}</b></button>`).join('')}</div>` : ''}
+  <button class="join" data-a="mode" data-v="pro"><span class="ico">${I('tbox')}</span><span class="tx"><b>Faz bicos ou presta serviços?</b><small>Entrar é grátis. Você só paga a comissão quando fecha um serviço.</small></span><span class="go">Quero</span></button>${adFor('Banho e tosa')}`;
 }
 function priceHint() {
   const k = S.when === 'hoje' ? 1.25 : S.when === 'livre' ? .9 : 1;
@@ -1109,14 +1145,14 @@ function vForm() {
   <div class="stepper"><button data-a="b" data-v="-10" aria-label="Menos">${I('minus')}</button><b>${brl(S.budget).replace(',00', '')}</b><button data-a="b" data-v="10" aria-label="Mais">${I('plus')}</button></div>
   <p class="sub" style="margin:4px 0 0;font-size:13px">${priceHint()}</p>
   <div class="kv"><span>Local</span><b style="display:flex;gap:6px;align-items:center">${I('pin')} Sua localização</b></div>
-  <button class="btn" data-a="ask">Pedir propostas</button>`;
+  <button class="btn" data-a="ask">Pedir propostas</button>${adFor(S.cat)}`;
 }
 function vOffers() {
   const l = sorted();
   return `${back('cancelReq', 'Cancelar pedido')}<div class="hd"><div><h2>${S.searching ? 'Buscando prestadores' : 'Propostas recebidas'}</h2><p class="sub">${esc(S.desc || S.cat)} · até ${brl(S.budget).replace(',00', '')}</p></div>${S.searching ? '<span class="live"><i></i>AO VIVO</span>' : ''}</div>` +
     (l.length ? '' : '<div class="radar"><i></i><i></i><i></i></div><p class="sub" style="text-align:center;padding-bottom:8px">Avisando prestadores perto de você...</p>') +
     l.map((o, i) => `<button class="row" data-a="pickoff" data-id="${o.id}">${person(o, 'chega em ' + eta(hav(me, o)))}<span class="pr"><b>${brl(o.price).replace(',00', '')}</b><small>${i === 0 ? 'Melhor opção' : 'proposta'}</small></span></button>`).join('') +
-    (S.searching ? `<a class="lnk" style="display:block;text-align:center;text-decoration:none" href="${wa('Preciso de ' + (S.desc || S.cat) + ' e pago ' + brl(S.budget) + '. Alguém indica? (pedido feito no Resolve Aqui)')}" target="_blank" rel="noopener">Divulgar meu pedido no WhatsApp</a>` : '') + (S.searching && l.length ? '<div class="row" style="color:var(--g3);font-size:14px;font-weight:600"><span class="spin" style="border-color:#0002;border-top-color:#000;width:18px;height:18px;border-width:2px"></span> Buscando mais propostas...</div>' : '');
+    (S.searching ? `<a class="lnk" style="display:block;text-align:center;text-decoration:none" href="${wa('Preciso de ' + (S.desc || S.cat) + ' e pago ' + brl(S.budget) + '. Alguém indica? (pedido feito no Resolve Aqui)')}" target="_blank" rel="noopener">Divulgar meu pedido no WhatsApp</a>` : '') + (S.searching && l.length ? '<div class="row" style="color:var(--g3);font-size:14px;font-weight:600"><span class="spin" style="border-color:#0002;border-top-color:#000;width:18px;height:18px;border-width:2px"></span> Buscando mais propostas...</div>' : '') + adFor(S.cat);
 }
 function vOffer() {
   const o = off(S.oid), d = hav(me, o);
@@ -1156,7 +1192,7 @@ function vJobs() {
   <button class="chip ${SV.prof.only ? 'on' : ''}" data-a="only" style="margin-top:8px">${SV.prof.skills.length ? 'Só o que eu sei fazer' : 'Escolha suas habilidades no menu'}</button>
   <div class="stats"><div><b>${brl(S.earn).replace(',00', '')}</b><small>ganhos hoje</small></div><div><b>${S.count}</b><small>serviços</small></div><div><b>${S.sent}</b><small>propostas</small></div></div>` +
     (l.length ? l.map(r => `<button class="row" data-a="pickreq" data-id="${r.id}"><span class="ico">${I(CI[r.cat])}</span><span class="tx"><b>${esc(r.title)}</b><small>${fd(r.d)} · ${r.cat}${r.when === 'hoje' ? ' · <b style="color:#d33">URGENTE hoje</b>' : ''}</small></span><span class="pr"><b>${brl(r.budget * (1 - FEE)).replace(',00', '')}</b><small>você recebe</small><small style="color:var(--g3);font-weight:500">cliente paga R$ ${r.budget}</small></span></button>`).join('') : '<p class="sub" style="padding:18px 0;text-align:center">Nenhum pedido nesta categoria.</p>') +
-    `${AD}<div class="note">${I('shield')}<span>Plano Pro (exemplo: R$ 24,90/mês): selo Verificado, aparece primeiro na lista do cliente e propostas ilimitadas.</span></div>`;
+    `${adFor(S.filter === 'Todos' ? 'Faz-tudo' : S.filter)}<div class="note">${I('shield')}<span>Plano Pro (exemplo: R$ 24,90/mês): selo Verificado, aparece primeiro na lista do cliente e propostas ilimitadas.</span></div>`;
 }
 function vJob() {
   const r = req(S.rid), d = hav(me, r);
@@ -1227,6 +1263,8 @@ function go(v) { S.view = v; ui(); }
 function act(a, v, el) {
   switch (a) {
     case 'noop': break;
+    case 'all': S.all = !S.all; drawSheet(); break;
+    case 'ad': toast('Exemplo de anúncio: aqui entra a loja parceira'); break;
     case 'when': S.when = v; { const d = $('#f_d'); if (d) S.desc = d.value; } drawSheet(); break;
     case 'skill': { const k = SV.prof.skills, i = k.indexOf(v); i < 0 ? k.push(v) : k.splice(i, 1); save(); drawDrawer(); break; }
     case 'only': SV.prof.only = !SV.prof.only; save(); ui(); break;
@@ -1240,10 +1278,10 @@ function act(a, v, el) {
     case 'ask': {
       S.desc = $('#f_d').value.trim() || S.cat; S.offers = []; S.searching = true; S.oid = null; go('offers');
       const R = rnd(Date.now() % 1000), base = S.budget;
-      PEOPLE.forEach((p, i) => later(() => {
+      const PL = peopleFor(S.cat); PL.forEach((p, i) => later(() => {
         if (S.view !== 'offers' && S.view !== 'offer') return;
         S.offers.push({ id: 'o' + i, ...p, price: Math.max(10, Math.round(base * p.k / 5) * 5), ...around(me, 500 + R() * 900, R() * 6.283) });
-        if (i === PEOPLE.length - 1) S.searching = false;
+        if (i === PL.length - 1) S.searching = false;
         if (S.view === 'offers') { ui(); if (i === 0) fit([[me.lat, me.lng], [S.offers[0].lat, S.offers[0].lng]]); else fit(S.offers.map(o => [o.lat, o.lng]).concat([[me.lat, me.lng]])); toast('Nova proposta recebida'); }
         else refreshMarkers();
       }, 1700 + i * 1500));
@@ -1295,7 +1333,7 @@ document.addEventListener('change', e => {
 document.addEventListener('keydown', e => {
   if (e.target.id !== 'q' || e.key !== 'Enter') return;
   const t = e.target.value.trim(); if (!t) return; e.target.blur();
-  const KW = { Pintura: 'pint|tinta|parede|grafiat', Pedreiro: 'pedreir|muro|reboc|piso|azulej|tijol|obra|laje', Montagem: 'mont|armar|guarda|movel|móvel|prateleir|estante|cama', Reparos: 'chuveir|torneir|tomada|lampad|lâmpad|conserta|reparo|vazament|eletric|elétric|encanad', Limpeza: 'limp|faxin|lavar|diarist', Jardinagem: 'grama|jardim|podar|poda|arvore|árvore|mato|quintal', Compras: 'compra|mercado|farmac|farmác', Retirada: 'busca|retir|entreg|levar|encomend|frete|mudanc|mudanç' };
+  const KW = { 'Passeio pet': 'passeio|passear|passeador|dog walker', 'Banho e tosa': 'banho|tosa|cachorr|cão|gato|pet\\b', Reparos: 'chuveir|torneir|conserta|reparo|vazament|encanad|porta|fechadura', 'Elétrica': 'tomada|lampad|lâmpad|eletric|elétric|fiação|disjuntor|ventilador', 'Faz-tudo': 'faz-tudo|faz tudo|marido de aluguel|pendurar|quadro', Pintura: 'pint|tinta|parede|grafiat', Pedreiro: 'pedreir|muro|reboc|piso|azulej|tijol|obra|laje', Montagem: 'mont|armar|guarda|movel|móvel|prateleir|estante|cama', Limpeza: 'limp|faxin|lavar|diarist', Jardinagem: 'grama|jardim|podar|poda|arvore|árvore|mato|quintal', Compras: 'compra|mercado|farmac|farmác', 'Mudança': 'mudanc|mudanç|carreto|frete', Retirada: 'busca|retir|entreg|levar|encomend', Aulas: 'aula|professor|reforço|reforco|inglês|ingles' };
   const tl = t.toLowerCase(), c = CATS.find(x => tl.includes(x.toLowerCase())) || Object.keys(KW).find(k => new RegExp(KW[k]).test(tl)) || 'Outros';
   S.cat = c; S.desc = t; S.budget = Math.round(BASE[c] / 10) * 10; e.target.value = ''; go('form');
 });
