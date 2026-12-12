@@ -942,6 +942,76 @@ label{color:var(--ink)}
 .more{display:block;width:100%;margin-top:10px;height:44px;border-radius:14px;background:#fff;border:1px solid var(--g2);font-weight:700;color:var(--ink);font-size:14px}
 .cat[data-v="Faz-tudo"]{--c:#FF5B1F;--t:#FFE9DE}.cat[data-v="Elétrica"]{--c:#CA8A04;--t:#FEF3C7}.cat[data-v="Mudança"]{--c:#0369A1;--t:#E0F2FE}.cat[data-v="Aulas"]{--c:#9333EA;--t:#F3E8FF}.cat[data-v="Banho e tosa"]{--c:#2563EB;--t:#DCE8FF}.cat[data-v="Passeio pet"]{--c:#16A34A;--t:#DCF7E4}
 button.ad{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.cg .cat{padding:12px 2px 10px;border-radius:16px;gap:6px}
+.cg .cat .ico{width:42px;height:42px;border-radius:13px}
+.cg .cat b{font-size:11.5px;line-height:1.15;text-align:center;font-weight:700}
+.qk{display:flex;gap:8px;overflow-x:auto;margin:12px -2px 0;padding:2px;scrollbar-width:none}
+.qk::-webkit-scrollbar{display:none}
+.qk .chip{flex:none;white-space:nowrap}
+.cat[data-v="Encanador"]{--c:#2563EB;--t:#DCE8FF}.cat[data-v="Ar-condicionado"]{--c:#0891B2;--t:#D5F3FA}.cat[data-v="Informática"]{--c:#4F46E5;--t:#E4E4FF}.cat[data-v="Beleza"]{--c:#DB2777;--t:#FDE2EF}.cat[data-v="Cuidadores"]{--c:#E11D48;--t:#FFE1E7}.cat[data-v="Festas"]{--c:#9333EA;--t:#F3E8FF}.cat[data-v="Cozinha"]{--c:#EA580C;--t:#FFE9D6}.cat[data-v="Mecânico"]{--c:#475569;--t:#E9EDF2}.cat[data-v="Costura"]{--c:#0D9488;--t:#D2F6F0}
+
+#login{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#FF5B1F 0%,#FF7A2E 50%,#FFB04A 100%);font-family:inherit;overflow:hidden}
+#login::before,#login::after{content:"";position:absolute;border-radius:50%;background:#ffffff1f;pointer-events:none}
+#login::before{width:300px;height:300px;right:-110px;top:-70px}#login::after{width:180px;height:180px;left:-70px;top:250px}
+#login[hidden]{display:none}
+#login .lg-top{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;padding:max(32px,env(safe-area-inset-top)) 28px 24px;color:#fff}
+#login .lg-logo{display:grid;place-items:center;width:58px;height:58px;border-radius:18px;background:#0E1726;box-shadow:0 10px 24px #0e172640;margin-bottom:22px}
+#login .lg-logo svg{width:30px;height:30px;fill:none;stroke:#FF9A3D;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#login h1{margin:0;font-size:42px;line-height:1.02;font-weight:800;letter-spacing:-1.6px}
+#login .lg-top p{margin:14px 0 0;font-size:17px;line-height:1.35;color:#fff;opacity:.92;max-width:300px}
+#login .lg-pill{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;margin-top:20px;padding:9px 14px;border-radius:99px;background:#0E1726;color:#fff;font-size:13px;font-weight:600}
+#login .lg-pill i{width:8px;height:8px;border-radius:50%;background:#12B76A;flex:none}
+#login .lg-box{position:relative;padding:24px 20px max(22px,env(safe-area-inset-bottom));background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -10px 30px #0e172622}
+#login .lg-box[hidden]{display:none}
+#login button{width:100%;font:inherit;cursor:pointer}
+#login .lg-g{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:16px;background:#fff;border:1.5px solid #cfd3d8;font-weight:700;font-size:16px;color:#1f1f1f}
+#login .lg-g svg{width:24px;height:24px}
+#login .lg-g:active{background:#f3f3f3}
+#login .lg-or{display:flex;align-items:center;gap:12px;margin:14px 0 4px;color:#9AA0A6;font-size:13px}
+#login .lg-or::before,#login .lg-or::after{content:"";flex:1;height:1px;background:#E8E4DD}
+#login .lg-o{text-align:center;height:52px;margin-top:8px;border-radius:16px;background:#F3F1EC;border:0;font-weight:700;font-size:15px;color:#0E1726}
+#login .lg-n{margin:16px 0 0;text-align:center;font-size:12px;color:#6B7280;line-height:1.45}
+#login .lg-ok{display:flex;gap:12px;align-items:center;padding:10px 12px;background:#F3F1EC;border-radius:16px}
+#login .lg-ok small{display:block;color:#6B7280;font-size:12px}
+#login .lg-av{width:40px;height:40px;border-radius:50%;background:#4285F4;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+#login h2{margin:16px 2px 8px;font-size:18px;letter-spacing:-.3px}
+#login .lg-c{display:block;text-align:left;padding:14px;margin-top:8px;border-radius:18px;background:#fff;border:1.5px solid #E8E4DD}
+#login .lg-c b{display:block;font-size:16px}#login .lg-c small{color:#6B7280;font-size:13px}
+#login .lg-c:active{border-color:#FF5B1F;background:#FFF3EC}
+.stk{position:sticky;bottom:-8px;margin:10px -2px -8px;padding:16px 2px 8px;background:linear-gradient(180deg,#F7F5F100,#F7F5F1 30%)}
+.stk .btn{margin-top:0}
+#login .lg-ch{display:flex;flex-wrap:wrap;gap:8px;max-height:38vh;overflow:auto;padding:2px}
+#login .lg-ch button{width:auto;height:38px;padding:0 14px;border-radius:99px;background:#fff;border:1.5px solid #E8E4DD;font-weight:600;font-size:14px;color:#0E1726}
+#login .lg-ch button.on{background:#0E1726;border-color:#0E1726;color:#fff}
+#login .lg-go{height:54px;margin-top:14px;border:0;border-radius:16px;background:linear-gradient(135deg,#FF5B1F,#FF7A2E);color:#fff;font-weight:800;font-size:16px}
+#login .lg-go:disabled{background:#E8E4DD;color:#9AA0A6}
+#login.sk{background:#fff}#login.sk::before,#login.sk::after{display:none}
+#login.sk .lg-top{display:none}
+#login.sk #lg4{flex:1;display:flex;flex-direction:column;border-radius:0;box-shadow:none;padding-top:max(28px,env(safe-area-inset-top));min-height:0}
+#login.sk .lg-ch{flex:1;max-height:none;align-content:flex-start}
+#login .lg-go{display:flex;align-items:center;justify-content:center;text-align:center}
+.pbar{margin:12px 2px 2px}
+.pbar .tr{position:relative;height:10px;border-radius:99px;background:#E8E4DD}
+.pbar .rg{position:absolute;top:0;bottom:0;border-radius:99px;background:#9BE3BF}
+.pbar .mk{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#12B76A;border:3px solid #fff;box-shadow:0 2px 6px #0e172640;transition:left .25s,background .25s}
+.pbar.low .mk{background:#F59E0B}.pbar.high .mk{background:#2563EB}
+.pbar .lb{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#6B7280}
+.pbar p{margin:6px 0 0;font-size:13px;font-weight:600;color:#0E1726}
+.pbar.low p{color:#B45309}.pbar.high p{color:#1D4ED8}.pbar.ok p{color:#0B8A52}
+.chips.pr3{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}.chip.sm{padding:0 6px;font-size:14px;text-align:center}
+.sumline{margin:10px 2px 0;font-size:14px;color:#6B7280;font-weight:600}
+.of{position:relative;display:block;width:100%;text-align:left;margin-top:10px;padding:14px 14px 12px;background:#fff;border:1.5px solid #E8E4DD;border-radius:20px;box-shadow:0 2px 0 #0e17260a}
+.of.best{border-color:#FF5B1F;box-shadow:0 6px 18px #ff5b1f26}
+.of .otg{display:inline-block;margin-bottom:8px;padding:3px 9px;border-radius:99px;background:#E8EDF5;color:#2D3B55;font-size:11.5px;font-weight:800}
+.of .otg.b{background:#FF5B1F;color:#fff}.of .otg.g{background:#D3F5E3;color:#0B7A47}
+.of .top{display:flex;align-items:center;gap:12px}
+.of .tx{flex:1;min-width:0}.of .tx b{display:block;font-size:16px}.of .tx small{display:block;color:#6B7280;font-size:13px;margin-top:2px}
+.of .pr b{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.of .msg{display:block;margin-top:10px;font-size:13.5px;color:#4B5563;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.of .ac{display:flex;align-items:center;justify-content:center;height:44px;margin-top:12px;border-radius:13px;background:#0E1726;color:#fff;font-weight:800;font-size:15px}
+.of.best .ac{background:linear-gradient(135deg,#FF5B1F,#FF7A2E)}
 </style>
 </head>
 <body>
@@ -955,6 +1025,28 @@ button.ad{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
   <div id="scrim" data-a="drawer"></div>
   <aside id="drawer"></aside>
   <div id="toast"></div>
+  <div id="login" role="dialog" aria-label="Entrar">
+    <div class="lg-top"><span class="lg-logo"><svg class="ic" viewBox="0 0 24 24"><path d="M14.8 5.2a4 4 0 0 0-5 5L4 16v4h4l5.8-5.8a4 4 0 0 0 5-5l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><h1>Precisou?<br>Resolve aqui.</h1><p>Peça um serviço ou ganhe dinheiro com o que você sabe fazer.</p><span class="lg-pill"><i></i>Do pedido ao serviço feito, no mesmo dia</span></div>
+    <div class="lg-box" id="lg1">
+      <button class="lg-g" data-l="google"><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle" font-size="21" font-weight="700" font-family="Arial,sans-serif"><tspan fill="#4285F4">G</tspan></text></svg><span>Continuar com o Google</span></button>
+      <div class="lg-or"><span>ou</span></div>
+      <button class="lg-o" data-l="phone">Continuar com celular</button>
+      <button class="lg-o" data-l="mail">Continuar com e-mail</button>
+      <p class="lg-n">Ao continuar você aceita os Termos de Uso.<br><b>Demonstração: ninguém é cadastrado de verdade.</b></p>
+    </div>
+    <div class="lg-box" id="lg2" hidden>
+      <div class="lg-ok"><span class="lg-av">M</span><div><b>Entrou como Maria (exemplo)</b><small>maria.exemplo@gmail.com</small></div></div>
+      <h2>Como você quer usar?</h2>
+      <button class="lg-c" data-l="cli"><b>Preciso de um serviço</b><small>Peça e receba propostas</small></button>
+      <button class="lg-c" data-l="pro"><b>Quero trabalhar</b><small>Receba pedidos perto de você</small></button>
+    </div>
+    <div class="lg-box" id="lg4" hidden>
+      <h2 style="margin-top:0">O que você sabe fazer?</h2><p class="lg-n" style="text-align:left;margin:0 0 12px">Escolha um ou mais. Você verá pedidos só dessas áreas.</p>
+      <div class="lg-ch" id="lgch"></div>
+      <button class="lg-go" data-l="go" disabled>Escolha pelo menos 1</button>
+    </div>
+    <div class="lg-box" id="lg3" hidden><div class="spin" style="margin:30px auto;border-color:#ff5b1f33;border-top-color:#FF5B1F"></div><p class="lg-n">Entrando com o Google...</p></div>
+  </div>
 </div>
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
@@ -997,21 +1089,28 @@ const P = {
   bolt: '<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>',
   truck: '<path d="M3 6.5h11v9.5H3zM14 9.5h4l3 3v3.5h-7"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>',
   book: '<path d="M4 5.5h6.5A1.5 1.5 0 0 1 12 7v12a1.5 1.5 0 0 0-1.5-1.5H4zM20 5.5h-6.5A1.5 1.5 0 0 0 12 7v12a1.5 1.5 0 0 1 1.5-1.5H20z"/>',
+  snow: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/>',
+  laptop: '<rect x="5" y="6" width="14" height="9" rx="1.5"/><path d="M3 19h18"/>',
+  scissors: '<circle cx="7" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><path d="M9 8.5L20 17M9 15.5L20 7"/>',
+  heart: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
+  car: '<path d="M4 15v-3l2-5h12l2 5v3zM4 15v3M20 15v3"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/>',
+  cake: '<path d="M5 20v-7h14v7zM5 15.5c2 1.5 3.5 1.5 5.5 0s3.5-1.5 5.5 0M12 13V9.5"/><path d="M12 9.5c-1-1 0-2.5 0-2.5s1 1.5 0 2.5z"/>',
+  needle: '<path d="M18 4L6 16.5l1.5 2L20 6z"/><path d="M6.5 17.5L4 20"/>',
   tbox: '<rect x="3.5" y="8" width="17" height="11" rx="2"/><path d="M9 8V6.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V8M3.5 13h17M11 13v2h2v-2"/>'
 };
 const I = (n, c) => `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const STAR = '<svg class="ic f" viewBox="0 0 24 24" style="width:14px;height:14px;vertical-align:-2px"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9 6.8 19.7l1-5.9L3.5 9.7l5.9-.8z"/></svg>';
-const CATS = ['Faz-tudo', 'Reparos', 'Limpeza', 'Banho e tosa', 'Passeio pet', 'Pintura', 'Pedreiro', 'Montagem', 'Jardinagem', 'Elétrica', 'Mudança', 'Compras', 'Retirada', 'Aulas', 'Outros'];
+const CATS = ['Faz-tudo', 'Reparos', 'Limpeza', 'Banho e tosa', 'Passeio pet', 'Pintura', 'Pedreiro', 'Montagem', 'Jardinagem', 'Elétrica', 'Mudança', 'Compras', 'Retirada', 'Aulas', 'Encanador', 'Ar-condicionado', 'Informática', 'Beleza', 'Cuidadores', 'Festas', 'Cozinha', 'Mecânico', 'Costura', 'Outros'];
 const FEAT = [['Faz-tudo', 'Pequenos serviços em casa'], ['Limpeza', 'Faxina e diarista'], ['Banho e tosa', 'Seu pet limpinho'], ['Passeio pet', 'Passeio com o cachorro']];
-const CI = { 'Faz-tudo': 'tbox', Reparos: 'wrench', Limpeza: 'spark', 'Banho e tosa': 'drop', 'Passeio pet': 'paw', Pintura: 'paint', Pedreiro: 'brick', Montagem: 'hammer', Jardinagem: 'leaf', 'Elétrica': 'bolt', 'Mudança': 'truck', Compras: 'bag', Retirada: 'box', Aulas: 'book', Outros: 'dots' };
-const BASE = { 'Faz-tudo': 120, Reparos: 100, Limpeza: 200, 'Banho e tosa': 70, 'Passeio pet': 35, Pintura: 250, Pedreiro: 300, Montagem: 120, Jardinagem: 120, 'Elétrica': 130, 'Mudança': 250, Compras: 50, Retirada: 40, Aulas: 60, Outros: 80 };
-const EX = { 'Faz-tudo': 'Ex.: pendurar quadros e consertar a porta', Reparos: 'Ex.: trocar chuveiro elétrico', Limpeza: 'Ex.: limpeza de apartamento 60 m²', 'Banho e tosa': 'Ex.: banho e tosa de um shih-tzu, em casa', 'Passeio pet': 'Ex.: passear com meu cachorro 40 min por dia', Pintura: 'Ex.: pintar sala e 2 quartos', Pedreiro: 'Ex.: levantar muro de 3 metros', Montagem: 'Ex.: montar guarda-roupa de 6 portas', Jardinagem: 'Ex.: cortar grama e podar árvore', 'Elétrica': 'Ex.: instalar 3 tomadas e um ventilador', 'Mudança': 'Ex.: carreto de geladeira e fogão', Compras: 'Ex.: comprar 12 itens no mercado', Retirada: 'Ex.: buscar uma encomenda no Centro', Aulas: 'Ex.: aula de reforço de matemática', Outros: 'Descreva o que você precisa' };
+const CI = { 'Faz-tudo': 'tbox', Reparos: 'wrench', Limpeza: 'spark', 'Banho e tosa': 'drop', 'Passeio pet': 'paw', Pintura: 'paint', Pedreiro: 'brick', Montagem: 'hammer', Jardinagem: 'leaf', 'Elétrica': 'bolt', 'Mudança': 'truck', Compras: 'bag', Retirada: 'box', Aulas: 'book', Encanador: 'drop', 'Ar-condicionado': 'snow', 'Informática': 'laptop', Beleza: 'scissors', Cuidadores: 'heart', Festas: 'cake', Cozinha: 'cake', 'Mecânico': 'car', Costura: 'needle', Outros: 'dots' };
+const BASE = { 'Faz-tudo': 120, Reparos: 100, Limpeza: 200, 'Banho e tosa': 70, 'Passeio pet': 35, Pintura: 250, Pedreiro: 300, Montagem: 120, Jardinagem: 120, 'Elétrica': 130, 'Mudança': 250, Compras: 50, Retirada: 40, Aulas: 60, Encanador: 130, 'Ar-condicionado': 180, 'Informática': 90, Beleza: 80, Cuidadores: 150, Festas: 300, Cozinha: 120, 'Mecânico': 150, Costura: 50, Outros: 80 };
+const EX = { 'Faz-tudo': 'Ex.: pendurar quadros e consertar a porta', Reparos: 'Ex.: trocar chuveiro elétrico', Limpeza: 'Ex.: limpeza de apartamento 60 m²', 'Banho e tosa': 'Ex.: banho e tosa de um shih-tzu, em casa', 'Passeio pet': 'Ex.: passear com meu cachorro 40 min por dia', Pintura: 'Ex.: pintar sala e 2 quartos', Pedreiro: 'Ex.: levantar muro de 3 metros', Montagem: 'Ex.: montar guarda-roupa de 6 portas', Jardinagem: 'Ex.: cortar grama e podar árvore', 'Elétrica': 'Ex.: instalar 3 tomadas e um ventilador', 'Mudança': 'Ex.: carreto de geladeira e fogão', Compras: 'Ex.: comprar 12 itens no mercado', Retirada: 'Ex.: buscar uma encomenda no Centro', Aulas: 'Ex.: aula de reforço de matemática', Encanador: 'Ex.: consertar vazamento na pia', 'Ar-condicionado': 'Ex.: instalar ou limpar ar-condicionado', 'Informática': 'Ex.: formatar notebook ou arrumar celular', Beleza: 'Ex.: cabelo e unhas em casa', Cuidadores: 'Ex.: cuidar de idoso à tarde', Festas: 'Ex.: churrasqueiro ou decoração de festa', Cozinha: 'Ex.: marmitas da semana ou doces', 'Mecânico': 'Ex.: trocar óleo e revisar freios', Costura: 'Ex.: ajustar barra de 3 calças', Outros: 'Descreva o que você precisa' };
 const GRP = {
   pet: [['Camila Pet Care', 'Atendo em casa, levo tudo. Já cuidei de mais de 100 cachorros.'], ['Bruno Andrade', 'Tenho experiência com cães grandes e pequenos. Mando fotos.'], ['Rafaela Souza', 'Posso ir hoje ainda. Carinho e paciência com o seu pet.']],
   casa: [['Ana Paula Lima', 'Levo meus produtos. Capricho e pontualidade.'], ['Lúcia Ferreira', 'Mais de 10 anos de experiência. Posso ir hoje.'], ['Patrícia Alves', 'Trabalho com referências. Posso começar já.']],
   geral: [['João Silva', 'Mais de 200 serviços. Garantia no serviço.'], ['Marcos Oliveira', 'Faço hoje à tarde, levo as ferramentas.'], ['Carlos Eduardo', 'Posso ir em 30 minutos.']]
 };
-const peopleFor = c => { const g = GRP[c === 'Banho e tosa' || c === 'Passeio pet' ? 'pet' : c === 'Limpeza' || c === 'Aulas' ? 'casa' : 'geral']; const base = [[4.9, 212, true, .75], [4.6, 48, false, .6], [4.7, 96, true, .9]]; return g.map((p, i) => ({ name: p[0], msg: p[1], rating: base[i][0], jobs: base[i][1], ver: base[i][2], k: base[i][3] })); };
+const peopleFor = c => { const g = GRP[c === 'Banho e tosa' || c === 'Passeio pet' ? 'pet' : ['Limpeza', 'Aulas', 'Beleza', 'Cuidadores', 'Cozinha', 'Costura'].includes(c) ? 'casa' : 'geral']; const base = [[4.9, 212, true, .75], [4.6, 48, false, .6], [4.7, 96, true, .9]]; return g.map((p, i) => ({ name: p[0], msg: p[1], rating: base[i][0], jobs: base[i][1], ver: base[i][2], k: base[i][3] })); };
 /* anunciantes (lojas): aparecem como anúncio, nunca como prestador */
 const ADS = {
   pet: ['Pet Shop Amigo Fiel', '10% de desconto em ração e petiscos para quem usa o Resolve Aqui', 'paw'],
@@ -1052,7 +1151,7 @@ function build(c) {
   provs = Array.from({ length: 10 }, (_, i) => ({ id: 'v' + i, cat: CATS[i % CATS.length], ...around(c, 150 + R() * 800, R() * 6.283) }));
   reqs = REQS.map((q, i) => ({ id: 'q' + i, title: q[0], cat: q[1], desc: q[2], budget: q[3], taken: false, when: i % 3 === 0 ? 'hoje' : 'semana', ...around(c, 200 + R() * 900, R() * 6.283) }));
 }
-const S = { all: false, mode: 'cli', view: 'home', cat: null, desc: '', budget: 100, offers: [], searching: false, oid: null, job: null, phase: '', paying: false, stars: 0, filter: 'Todos', rid: null, bid: 0, earn: 180, count: 7, sent: 0, code: '', photo: '', when: 'semana' };
+const S = { addr: 'Av. Presidente Vargas, 1200 · Centro', period: 'Tarde', all: false, mode: 'cli', view: 'home', cat: null, desc: '', budget: 100, offers: [], searching: false, oid: null, job: null, phase: '', paying: false, stars: 0, filter: 'Todos', rid: null, bid: 0, earn: 180, count: 7, sent: 0, code: '', photo: '', when: 'semana' };
 const KEY = 'resolveaqui.v1';
 const SV = { prof: { name: '', phone: '', skills: [], only: false }, hist: [] };
 try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d) { Object.assign(SV, d.SV || {}); S.earn = d.earn ?? S.earn; S.count = d.count ?? S.count; S.sent = d.sent ?? 0; } } catch (e) { }
@@ -1061,7 +1160,8 @@ const addHist = h => { SV.hist.unshift({ ...h, t: new Date().toLocaleDateString(
 const wa = t => 'https://wa.me/?text=' + encodeURIComponent(t);
 const off = id => S.offers.find(o => o.id === id);
 const req = id => reqs.find(r => r.id === id);
-const sorted = () => S.offers.slice().sort((a, b) => (b.ver ? 1 : 0) - (a.ver ? 1 : 0) || a.price - b.price);
+const recSort = (a, b) => (b.ver ? 1 : 0) - (a.ver ? 1 : 0) || a.price - b.price;
+const sorted = () => S.offers.slice().sort(S.sort === 'price' ? (a, b) => a.price - b.price : S.sort === 'fast' ? (a, b) => hav(me, a) - hav(me, b) : S.sort === 'rating' ? (a, b) => b.rating - a.rating || recSort(a, b) : recSort);
 
 /* mapa */
 const map = L.map('map', { zoomControl: false, attributionControl: false, zoomSnap: .25 }).setView([RP.lat, RP.lng], 15.5);
@@ -1117,16 +1217,25 @@ const stepBar = k => `<div class="step">${['Aceita', 'A caminho', 'No local', 'F
 const person = (o, small) => `<span class="av2">${ini(o.name)}</span><span class="tx"><b>${esc(o.name)}${o.ver ? ' <span class="vf">' + I('shield') + '</span>' : ''}</b><small>${STAR} ${String(o.rating).replace('.', ',')} · ${o.jobs} serviços${small ? ' · ' + small : ''}</small></span>`;
 
 const adFor = c => { const a = ADS[adKey(c)]; return `<button class="ad" data-a="ad"><span class="ico">${I(a[2])}</span><span class="tx"><span class="tg">ANÚNCIO</span><b>${a[0]}</b><small>${a[1]}</small></span></button>`; };
+const QK = [['Faxina hoje', 'Limpeza', 'Faxina completa'], ['Montar móvel', 'Montagem', 'Montar guarda-roupa'], ['Trocar chuveiro', 'Reparos', 'Trocar chuveiro elétrico'], ['Passear com cachorro', 'Passeio pet', 'Passeio de 40 minutos'], ['Instalar ar-condicionado', 'Ar-condicionado', 'Instalar ar-condicionado split'], ['Pintar parede', 'Pintura', 'Pintar sala'], ['Frete e mudança', 'Mudança', 'Carreto pequeno'], ['Formatar notebook', 'Informática', 'Formatar notebook']];
 function vHome() {
   return `<div class="hero"><span class="eyebrow"><i></i>${provs.length} prestadores online agora</span>
   <h1>Precisou?<br><em>Resolve aqui.</em></h1><p class="l">Você diz quanto quer pagar e quem está perto manda proposta em minutos.</p>
   <label class="srch">${I('search')}<input id="q" placeholder="Ex.: faxina, banho no pet..." autocomplete="off" enterkeyhint="go"><span>Pedir</span></label></div>
   <div class="how"><div><b>1</b><span>Peça</span><small>e diga seu preço</small></div><div><b>2</b><span>Escolha</span><small>a melhor proposta</small></div><div><b>3</b><span>Pague no fim</span><small>só depois de pronto</small></div></div>
-  <div class="sec">O que você precisa?<small>toque para pedir</small></div>
-  <div class="feat">${FEAT.map(f => `<button class="ft" data-a="cat" data-v="${f[0]}"><span class="ico">${I(CI[f[0]])}</span><b>${f[0]}</b><small>${f[1]}</small></button>`).join('')}</div>
-  <button class="more" data-a="all">${S.all ? 'Mostrar menos' : 'Ver todas as categorias'}</button>
-  ${S.all ? `<div class="grid">${CATS.filter(c => !FEAT.some(f => f[0] === c)).map(c => `<button class="cat" data-a="cat" data-v="${c}"><span class="ico">${I(CI[c])}</span><b>${c}</b></button>`).join('')}</div>` : ''}
-  <button class="join" data-a="mode" data-v="pro"><span class="ico">${I('tbox')}</span><span class="tx"><b>Faz bicos ou presta serviços?</b><small>Entrar é grátis. Você só paga a comissão quando fecha um serviço.</small></span><span class="go">Quero</span></button>${adFor('Banho e tosa')}`;
+  <div class="qk">${QK.map((q, i) => `<button class="chip" data-a="quick" data-v="${i}">${q[0]}</button>`).join('')}</div>
+  <div class="sec">Todos os serviços<small>toque para pedir</small></div>
+  <div class="cg">${CATS.map(c => `<button class="cat" data-a="cat" data-v="${c}"><span class="ico">${I(CI[c])}</span><b>${c}</b></button>`).join('')}</div>
+  <div class="sec">Bem avaliados perto de você</div>
+  ${['Faz-tudo', 'Limpeza', 'Banho e tosa'].map(c => { const o = peopleFor(c)[0]; return `<button class="row" data-a="cat" data-v="${c}">${person(o, c)}<span class="pr"><small style="font-weight:700;color:var(--or)">Pedir</small></span></button>`; }).join('')}
+  <button class="join" data-a="mode" data-v="pro"><span class="ico">${I('tbox')}</span><span class="tx"><b>Tem clientes te esperando!</b><small>Faz bicos ou presta serviços? Entrar é grátis e leva 1 minuto. Você só paga comissão quando fecha.</small></span><span class="go">Quero</span></button>${adFor('Banho e tosa')}`;
+}
+function priceBar() {
+  const k = S.when === 'hoje' ? 1.25 : S.when === 'livre' ? .9 : 1;
+  const lo = Math.round(BASE[S.cat] * .7 * k / 10) * 10, hi = Math.round(BASE[S.cat] * 1.4 * k / 10) * 10;
+  const mn = lo * .5, mx = hi * 1.5, pc = v => Math.max(2, Math.min(98, (v - mn) / (mx - mn) * 100));
+  const st = S.budget < lo ? ['low', 'Abaixo do comum: pode demorar a receber propostas.'] : S.budget > hi ? ['high', 'Acima do comum: propostas chegam bem rápido.'] : ['ok', 'Valor justo: boa chance de propostas rápidas.'];
+  return `<div class="pbar ${st[0]}"><div class="tr"><i class="rg" style="left:${pc(lo)}%;width:${pc(hi) - pc(lo)}%"></i><b class="mk" style="left:${pc(S.budget)}%"></b></div><div class="lb"><span>R$ ${lo}</span><span>preço comum</span><span>R$ ${hi}</span></div><p>${st[1]}</p></div>`;
 }
 function priceHint() {
   const k = S.when === 'hoje' ? 1.25 : S.when === 'livre' ? .9 : 1;
@@ -1134,24 +1243,34 @@ function priceHint() {
   const t = S.budget < lo ? '⚠ Abaixo do comum: pode demorar a receber propostas.' : S.budget > hi ? 'Acima do comum: você vai receber propostas rápido.' : '✔ Valor justo: boa chance de propostas rápidas.';
   return `Costuma custar R$ ${lo} a R$ ${hi}. ${t}`;
 }
+const SZ = { Limpeza: [['Kitnet', 120], ['2 quartos', 200], ['3 quartos ou mais', 270]], Pintura: [['1 cômodo', 180], ['Sala e quarto', 350], ['Casa toda', 900]], 'Faz-tudo': [['1 serviço pequeno', 80], ['Até 3 serviços', 150], ['Dia inteiro', 280]], 'Banho e tosa': [['Porte pequeno', 60], ['Porte médio', 80], ['Porte grande', 110]], 'Passeio pet': [['30 minutos', 25], ['1 hora', 40], ['Semana toda', 150]], 'Mudança': [['Poucas coisas', 120], ['Quitinete', 250], ['2 quartos', 450]] };
+const sizesFor = c => SZ[c] || [['Pequeno', Math.round(BASE[c] * .6 / 10) * 10], ['Médio', Math.round(BASE[c] / 10) * 10], ['Grande', Math.round(BASE[c] * 1.8 / 10) * 10]];
 function vForm() {
-  return `${back('home', 'Voltar')}<h2>${S.cat}</h2><p class="sub">Conte o essencial e receba propostas</p>
-  <label>O que você precisa?</label><input class="in" id="f_d" value="${esc(S.desc)}" placeholder="${EX[S.cat]}">
+  const open = !S.cat || S.catOpen;
+  const catBox = `<label>Categoria <b style="color:#E11D48">*</b></label>` + (open ? `<div class="chips" style="margin:6px 0">${CATS.map(c => `<button class="chip ${S.cat === c ? 'on' : ''}" data-a="setcat" data-v="${c}">${c}</button>`).join('')}</div>` + (S.cat ? '' : '<p class="sub" style="color:#E11D48;font-size:13px;margin:0 0 6px">Escolha a categoria para continuar.</p>') : `<button class="chip on" data-a="catopen" style="margin:6px 0">${S.cat} · trocar</button>`);
+  if (!S.cat) return `${back('home', 'Voltar')}<h2>Seu pedido</h2><p class="sub">Primeiro, escolha o tipo de serviço</p>${S.desc ? `<div class="note">${I('info')}<span>${esc(S.desc)}</span></div>` : ''}${catBox}`;
+  return `${back('home', 'Voltar')}<h2>Seu pedido</h2><p class="sub">Conte o essencial e receba propostas</p>${catBox}
+  <label>Qual o tamanho?</label>
+  <div class="chips" style="margin:6px 0">${sizesFor(S.cat).map(z => `<button class="chip ${S.size === z[0] ? 'on' : ''}" data-a="size" data-v="${z[0]}" data-p="${z[1]}">${z[0]}<small style="display:block;font-weight:500;opacity:.7">R$ ${z[1]}</small></button>`).join('')}</div>
+  <label>Quer contar mais detalhes?</label><input class="in" id="f_d" value="${esc(S.desc)}" placeholder="${EX[S.cat]}">
   <label>Foto do que precisa (opcional)</label>
   <label class="in" style="display:flex;align-items:center;gap:10px;cursor:pointer">${S.photo ? `<img src="${S.photo}" alt="" style="width:44px;height:44px;border-radius:8px;object-fit:cover"> Trocar foto` : `${I('plus')} Adicionar foto`}<input type="file" id="f_p" accept="image/*" hidden></label>
   <label>Para quando?</label>
-  <div class="chips" style="margin:6px 0">${[['hoje', 'Hoje'], ['semana', 'Esta semana'], ['livre', 'Sem pressa']].map(w => `<button class="chip ${S.when === w[0] ? 'on' : ''}" data-a="when" data-v="${w[0]}">${w[1]}</button>`).join('')}</div>
+  <div class="chips" style="margin:6px 0">${[['hoje', 'Hoje', 'mais rápido'], ['semana', 'Esta semana', ''], ['livre', 'Sem pressa', 'mais barato']].map(w => `<button class="chip ${S.when === w[0] ? 'on' : ''}" data-a="when" data-v="${w[0]}">${w[1]}${w[2] ? `<small style="display:block;font-weight:500;opacity:.7">${w[2]}</small>` : ''}</button>`).join('')}</div>
+  ${S.when !== 'livre' ? `<div class="chips pr3" style="margin:2px 0 6px">${[['Manhã', '8h às 12h'], ['Tarde', '12h às 18h'], ['Noite', '18h às 21h']].map(w => `<button class="chip sm ${S.period === w[0] ? 'on' : ''}" data-a="period" data-v="${w[0]}">${w[0]}<small style="display:block;font-weight:500;opacity:.7">${w[1]}</small></button>`).join('')}</div>` : ''}
   <label>Quanto pretende pagar?</label>
   <div class="stepper"><button data-a="b" data-v="-10" aria-label="Menos">${I('minus')}</button><b>${brl(S.budget).replace(',00', '')}</b><button data-a="b" data-v="10" aria-label="Mais">${I('plus')}</button></div>
-  <p class="sub" style="margin:4px 0 0;font-size:13px">${priceHint()}</p>
-  <div class="kv"><span>Local</span><b style="display:flex;gap:6px;align-items:center">${I('pin')} Sua localização</b></div>
-  <button class="btn" data-a="ask">Pedir propostas</button>${adFor(S.cat)}`;
+  ${priceBar()}
+  <label>Onde será o serviço?</label>
+  <label class="in" style="display:flex;align-items:center;gap:10px">${I('pin')}<input id="f_a" value="${esc(S.addr)}" placeholder="Rua, número e bairro" style="flex:1;border:0;background:transparent;font:inherit;font-weight:600;color:inherit;outline:0;min-width:0"></label>
+  ${adFor(S.cat)}<div class="stk"><button class="btn" data-a="ask">Pedir propostas · ${brl(S.budget).replace(',00', '')}</button></div>`;
 }
 function vOffers() {
   const l = sorted();
   return `${back('cancelReq', 'Cancelar pedido')}<div class="hd"><div><h2>${S.searching ? 'Buscando prestadores' : 'Propostas recebidas'}</h2><p class="sub">${esc(S.desc || S.cat)} · até ${brl(S.budget).replace(',00', '')}</p></div>${S.searching ? '<span class="live"><i></i>AO VIVO</span>' : ''}</div>` +
     (l.length ? '' : '<div class="radar"><i></i><i></i><i></i></div><p class="sub" style="text-align:center;padding-bottom:8px">Avisando prestadores perto de você...</p>') +
-    l.map((o, i) => `<button class="row" data-a="pickoff" data-id="${o.id}">${person(o, 'chega em ' + eta(hav(me, o)))}<span class="pr"><b>${brl(o.price).replace(',00', '')}</b><small>${i === 0 ? 'Melhor opção' : 'proposta'}</small></span></button>`).join('') +
+    (l.length > 1 ? `<div class="sumline">${l.length} propostas · de ${brl(Math.min(...l.map(o => o.price))).replace(',00', '')} a ${brl(Math.max(...l.map(o => o.price))).replace(',00', '')}</div><div class="qk" style="margin-top:8px">${[['rec', 'Recomendadas'], ['price', 'Menor preço'], ['fast', 'Mais rápido'], ['rating', 'Melhor nota']].map(t => `<button class="chip ${(S.sort || 'rec') === t[0] ? 'on' : ''}" data-a="sort" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>` : '') +
+    l.map(o => { const best = S.offers.slice().sort(recSort)[0].id === o.id, cheap = l.length > 1 && o.price === Math.min(...l.map(x => x.price)), fast = l.length > 1 && hav(me, o) === Math.min(...l.map(x => hav(me, x))); const tg = best ? '<span class="otg b">Melhor proposta</span>' : cheap ? '<span class="otg g">Mais barata</span>' : fast ? '<span class="otg">Mais rápida</span>' : ''; return `<button class="of ${best ? 'best' : ''}" data-a="pickoff" data-id="${o.id}">${tg}<span class="top"><span class="av2">${ini(o.name)}</span><span class="tx"><b>${esc(o.name)}${o.ver ? ' <span class="vf">' + I('shield') + '</span>' : ''}</b><small>${STAR} ${String(o.rating).replace('.', ',')} (${o.jobs}) · chega em ${eta(hav(me, o))}</small></span><span class="pr"><b>${brl(o.price).replace(',00', '')}</b></span></span><span class="msg">“${esc(o.msg)}”</span><span class="ac">Ver e aceitar</span></button>`; }).join('') +
     (S.searching ? `<a class="lnk" style="display:block;text-align:center;text-decoration:none" href="${wa('Preciso de ' + (S.desc || S.cat) + ' e pago ' + brl(S.budget) + '. Alguém indica? (pedido feito no Resolve Aqui)')}" target="_blank" rel="noopener">Divulgar meu pedido no WhatsApp</a>` : '') + (S.searching && l.length ? '<div class="row" style="color:var(--g3);font-size:14px;font-weight:600"><span class="spin" style="border-color:#0002;border-top-color:#000;width:18px;height:18px;border-width:2px"></span> Buscando mais propostas...</div>' : '') + adFor(S.cat);
 }
 function vOffer() {
@@ -1235,7 +1354,7 @@ function drawSheet() {
 }
 function drawTop() {
   $('#top').innerHTML = `<button class="round" data-a="drawer" aria-label="Menu">${I('menu')}</button><div class="brand"><span class="logo">${I('wrench')}</span>Resolve<b>Aqui</b></div>` +
-    (S.mode === 'cli' ? `<button class="modep" data-a="drawer"><i></i>Cliente</button>` : `<button class="modep pro" data-a="drawer"><i></i>Prestador</button>`);
+    (S.mode === 'cli' ? '' : `<button class="modep pro" data-a="drawer"><i></i>Prestador</button>`);
   $('#chips').innerHTML = S.mode === 'pro' ? ['Todos', ...CATS].map(t => `<button class="chip ${t === S.filter ? 'on' : ''}" data-a="chip" data-v="${t}">${t}</button>`).join('') : '';
   $('#loc').innerHTML = I('locate');
 }
@@ -1249,6 +1368,7 @@ function drawDrawer() {
   <label>Meus serviços</label>
   ${SV.hist.length ? SV.hist.slice(0, 5).map(h => `<div class="kv"><span>${h.k} · ${esc(h.d).slice(0, 22)}</span><b>${brl(h.v).replace(',00', '')}</b></div>`).join('') : '<p class="sub" style="font-size:13px">Nada ainda. Seus serviços ficam salvos aqui.</p>'}
   <div class="note" style="margin-top:10px">${I('info')}<span>Protótipo de demonstração. Os prestadores, os preços e os pagamentos são fictícios.</span></div>
+  <button class="lnk" data-a="logout" style="margin-top:12px">Sair (ver tela de login)</button>
   <div style="flex:1"></div><p class="sub" style="font-size:12px">Resolve Aqui · versão de teste</p>`;
 }
 function afterSheet() { requestAnimationFrame(() => document.documentElement.style.setProperty('--sh', shH() + 'px')); }
@@ -1273,9 +1393,16 @@ function act(a, v, el) {
     case 'chip': S.filter = v; drawTop(); ui(); break;
     case 'locate': map.flyTo([me.lat, me.lng], 16, { duration: .8 }); break;
     case 'home': reset(); go('home'); break;
-    case 'cat': S.cat = v; S.desc = ''; S.budget = Math.round(BASE[v] / 10) * 10; go('form'); break;
+    case 'quick': { const q = QK[+v]; S.size = null; S.catOpen = false; S.cat = q[1]; S.desc = q[2]; S.budget = Math.round(BASE[q[1]] / 10) * 10; go('form'); break; }
+    case 'cat': S.cat = v; S.size = null; S.catOpen = false; S.desc = ''; S.budget = Math.round(BASE[v] / 10) * 10; go('form'); break;
+    case 'setcat': { const d = $('#f_d'); if (d) S.desc = d.value; S.cat = v; S.size = null; S.catOpen = false; S.budget = Math.round(BASE[v] / 10) * 10; drawSheet(); break; }
+    case 'catopen': { const d = $('#f_d'); if (d) S.desc = d.value; S.catOpen = true; drawSheet(); break; }
+    case 'period': { const d = $('#f_d'); if (d) S.desc = d.value; S.period = v; drawSheet(); break; }
+    case 'sort': S.sort = v; drawSheet(); break;
+    case 'size': { const d = $('#f_d'); if (d) S.desc = d.value; S.size = v; S.budget = +el.dataset.p; drawSheet(); break; }
     case 'b': S.budget = Math.max(10, Math.min(1000, S.budget + +v)); drawSheet(); break;
     case 'ask': {
+      if (!S.cat) { toast('Escolha a categoria do serviço'); break; }
       S.desc = $('#f_d').value.trim() || S.cat; S.offers = []; S.searching = true; S.oid = null; go('offers');
       const R = rnd(Date.now() % 1000), base = S.budget;
       const PL = peopleFor(S.cat); PL.forEach((p, i) => later(() => {
@@ -1330,12 +1457,13 @@ document.addEventListener('change', e => {
     im.src = u;
   }
 });
+document.addEventListener('input', e => { if (e.target.id === 'f_a') S.addr = e.target.value; });
 document.addEventListener('keydown', e => {
   if (e.target.id !== 'q' || e.key !== 'Enter') return;
   const t = e.target.value.trim(); if (!t) return; e.target.blur();
-  const KW = { 'Passeio pet': 'passeio|passear|passeador|dog walker', 'Banho e tosa': 'banho|tosa|cachorr|cão|gato|pet\\b', Reparos: 'chuveir|torneir|conserta|reparo|vazament|encanad|porta|fechadura', 'Elétrica': 'tomada|lampad|lâmpad|eletric|elétric|fiação|disjuntor|ventilador', 'Faz-tudo': 'faz-tudo|faz tudo|marido de aluguel|pendurar|quadro', Pintura: 'pint|tinta|parede|grafiat', Pedreiro: 'pedreir|muro|reboc|piso|azulej|tijol|obra|laje', Montagem: 'mont|armar|guarda|movel|móvel|prateleir|estante|cama', Limpeza: 'limp|faxin|lavar|diarist', Jardinagem: 'grama|jardim|podar|poda|arvore|árvore|mato|quintal', Compras: 'compra|mercado|farmac|farmác', 'Mudança': 'mudanc|mudanç|carreto|frete', Retirada: 'busca|retir|entreg|levar|encomend', Aulas: 'aula|professor|reforço|reforco|inglês|ingles' };
-  const tl = t.toLowerCase(), c = CATS.find(x => tl.includes(x.toLowerCase())) || Object.keys(KW).find(k => new RegExp(KW[k]).test(tl)) || 'Outros';
-  S.cat = c; S.desc = t; S.budget = Math.round(BASE[c] / 10) * 10; e.target.value = ''; go('form');
+  const KW = { 'Passeio pet': 'passeio|passear|passeador|dog walker', 'Banho e tosa': 'banho|tosa|cachorr|cão|gato|pet\\b', Reparos: 'chuveir|torneir|conserta|reparo|vazament|encanad|porta|fechadura', 'Elétrica': 'tomada|lampad|lâmpad|eletric|elétric|fiação|disjuntor|ventilador', 'Faz-tudo': 'faz-tudo|faz tudo|marido de aluguel|pendurar|quadro', Pintura: 'pint|tinta|parede|grafiat', Pedreiro: 'pedreir|muro|reboc|piso|azulej|tijol|obra|laje', Montagem: 'mont|armar|guarda|movel|móvel|prateleir|estante|cama', Limpeza: 'limp|faxin|lavar|diarist', Jardinagem: 'grama|jardim|podar|poda|arvore|árvore|mato|quintal', Compras: 'compra|mercado|farmac|farmác', 'Mudança': 'mudanc|mudanç|carreto|frete', Retirada: 'busca|retir|entreg|levar|encomend', Aulas: 'aula|professor|reforço|reforco|inglês|ingles', Encanador: 'encanador|cano|esgoto|caixa d', 'Ar-condicionado': 'ar-condicionado|ar condicionado|split|\\bar\\b', 'Informática': 'computador|notebook|celular|formatar|wifi|wi-fi|impressora', Beleza: 'cabelo|unha|manicure|maquiag|barba|sobrancelha', Cuidadores: 'idoso|cuidador|babá|baba|criança', Festas: 'festa|churrasc|decora|buffet|aniversário', Cozinha: 'marmita|doce|bolo|cozinh|salgado', 'Mecânico': 'carro|moto|mecânic|mecanic|óleo|oleo|freio|pneu', Costura: 'costur|barra|conserto de roupa|bainha' };
+  const tl = t.toLowerCase(), c = CATS.find(x => tl.includes(x.toLowerCase())) || Object.keys(KW).find(k => new RegExp(KW[k]).test(tl)) || null;
+  S.size = null; S.catOpen = false; S.cat = c; S.desc = t; S.budget = c ? Math.round(BASE[c] / 10) * 10 : 100; e.target.value = ''; go('form');
 });
 
 /* novos pedidos ao vivo (simulado) */
@@ -1352,6 +1480,52 @@ if (navigator.geolocation) navigator.geolocation.getCurrentPosition(p => {
   if (S.view !== 'home' && S.view !== 'jobs') return;
   home = { lat: p.coords.latitude, lng: p.coords.longitude }; setMe(home); build(home); map.setView([home.lat, home.lng], 15.5); ui();
 }, () => { }, { timeout: 5000, maximumAge: 600000 });
+})();
+</script>
+<script>
+/* login de amostra + botão voltar do celular */
+(function () {
+  var L = document.getElementById('login'), st = 1, tt;
+  function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('on'); }, 2600); }
+  function step(n) { st = n; L.classList.toggle('sk', n === 4); ['lg1', 'lg2', 'lg3', 'lg4'].forEach(function (id, i) { document.getElementById(id).hidden = (i + 1) !== n; }); }
+  var skills = {};
+  function click(attrs) { var t = document.createElement('button'); for (var a in attrs) t.setAttribute('data-' + a, attrs[a]); t.hidden = true; document.getElementById('app').appendChild(t); t.click(); t.remove(); }
+  function buildCh() {
+    var names = [].map.call(document.querySelectorAll('#drawer .chip[data-a="skill"]'), function (e) { return e.dataset.v; });
+    if (!names.length) { click({ a: 'drawer' }); names = [].map.call(document.querySelectorAll('#drawer .chip[data-a="skill"]'), function (e) { return e.dataset.v; }); click({ a: 'drawer' }); }
+    document.getElementById('lgch').innerHTML = names.map(function (n) { return '<button data-l="sk" data-c="' + n + '">' + n + '</button>'; }).join(''); upd();
+  }
+  function upd() { var n = Object.keys(skills).filter(function (k) { return skills[k]; }).length, g = document.querySelector('#lg4 .lg-go'); g.disabled = !n; g.textContent = n ? 'Continuar (' + n + ' ' + (n > 1 ? 'áreas' : 'área') + ')' : 'Escolha pelo menos 1'; }
+  function finish() {
+    click({ a: 'drawer' });
+    var names = Object.keys(skills);
+    var all = [].map.call(document.querySelectorAll('#drawer .chip[data-a="skill"]'), function (e) { return e.dataset.v; });
+    all.forEach(function (n) { var c = document.querySelector('#drawer .chip[data-a="skill"][data-v="' + n + '"]'); if (c && (!!skills[n]) !== c.classList.contains('on')) c.click(); });
+    click({ a: 'mode', v: 'pro' });
+    var o = document.querySelector('#sb .chip[data-a="only"]'); if (o && !o.classList.contains('on')) o.click();
+    L.hidden = true; toast('Pronto! Você verá pedidos de ' + (names.length > 1 ? names.length + ' áreas' : names[0]));
+  }
+  function show() { L.hidden = false; step(1); }
+  L.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-l]'); if (!b) return; var k = b.dataset.l;
+    if (k === 'google') { step(3); setTimeout(function () { step(2); }, 900); }
+    else if (k === 'phone' || k === 'mail') { toast('Na versão real: ' + (k === 'phone' ? 'código por SMS' : 'link por e-mail') + '. Por enquanto use o Google.'); }
+    else if (k === 'pro') { skills = {}; buildCh(); step(4); }
+    else if (k === 'sk') { var c = b.dataset.c; skills[c] = !skills[c]; b.classList.toggle('on', !!skills[c]); upd(); }
+    else if (k === 'go') { finish(); }
+    else if (k === 'cli') { L.hidden = true; var t = document.createElement('button'); t.dataset.a = 'mode'; t.dataset.v = k; t.hidden = true; document.getElementById('app').appendChild(t); t.click(); t.remove(); toast('Bem-vinda, Maria (exemplo)'); }
+  });
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-a="logout"]')) { document.getElementById('app').classList.remove('dr'); show(); } });
+  try { history.pushState({ ra: 1 }, ''); } catch (e) { return; }
+  addEventListener('popstate', function () {
+    try { history.pushState({ ra: 1 }, ''); } catch (e) {}
+    if (!L.hidden) { if (st === 2) step(1); else if (st === 4) step(2); return; }
+    var app = document.getElementById('app');
+    if (app && app.classList.contains('dr')) { app.classList.remove('dr'); return; }
+    var b = document.querySelector('#sb .back');
+    if (b) { b.click(); return; }
+    if (!document.querySelector('#sb .hero') && !document.querySelector('#sb .free')) { toast('Use os botões da tela para continuar'); }
+  });
 })();
 </script>
 </body></html>
