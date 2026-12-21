@@ -391,7 +391,7 @@ function sacoleiroHTML(first){
  const stTxt={pending:'Cadastro em análise',under_review:'Em análise',approved:'Aprovado',rejected:'Não aprovado',suspended:'Suspenso'}[st]||st;
  const fim=e&&e.trial_ends_at?new Date(e.trial_ends_at).toLocaleDateString('pt-BR'):null;
  return `<h1 style="font-size:24px">Olá${first?', '+esc(first):''}!</h1>
- <div class="hero"><h2>Ganhe fazendo compras</h2><p>${fim?`Você tem grátis até ${fim}. Depois, só 10% sobre o serviço (nunca sobre os produtos).`:'30 dias grátis. Depois, só 10% sobre o serviço.'}</p></div>
+ <div class="hero"><h2>Ganhe fazendo compras</h2><p>${fim?`Sem taxa do app até ${fim}. Depois, o app fica com R$ 1,50 de cada entrega de R$ 15.`:'30 dias sem taxa do app. Depois, o app fica com R$ 1,50 de cada entrega de R$ 15.'}</p></div>
  ${st==='approved'?'':`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Seu cadastro</h3><span class="pill ${st==='approved'?'g':''}">${stTxt}</span></div>
   <div class="row"><div class="dot on">✓</div><div class="t"><b>Conta criada</b><span>Pronto</span></div></div>
   <div class="row"><div class="dot ${docs?'on':''}">${docs?'✓':''}</div><div class="t"><b>Documento e selfie</b><span>${docs?'Enviados. Vamos conferir.':'RG ou CNH, frente e verso, e uma selfie'}</span></div>${docs?'':'<button class="btn sm" id="docs">Enviar</button>'}</div>
