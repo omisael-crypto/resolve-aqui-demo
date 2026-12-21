@@ -371,7 +371,7 @@ function bindHome(){
  const $=id=>document.getElementById(id);
  if($('out'))$('out').onclick=async()=>{await sb.auth.signOut()};
  if($('save'))$('save').onclick=async()=>{const n=$('pn').value.trim();if(n.length<3)return toast('Escreva seu nome.');
-  const {error}=await sb.from('profiles').update({full_name:n,phone:$('pp').value.trim()||null}).eq('id',S.user.id);
+  const {error}=await sb.from('profiles').update({full_name:n,phone:$('pp').value.trim()}).eq('id',S.user.id);
   if(error)return toast(msg(error));S.profile.full_name=n;S.profile.phone=$('pp').value.trim();toast('Salvo!');renderHome()};
  if($('addr'))$('addr').onclick=addrSheet;
  if($('neworder'))$('neworder').onclick=orderSheet;
@@ -428,7 +428,7 @@ function addrSheet(){
 // Camera com moldura: devolve a foto ja recortada, null se fechar, false se nao houver camera
 async function escanear(titulo,selfie){
  let stream;
- try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:selfie?'user':'environment',width:{ideal:1920},height:{ideal:1080}}})}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:selfie?'user':'environment',width:{ideal:3840},height:{ideal:2160}}})}
  catch(e){return false}
  return new Promise(resolve=>{
   const el=document.createElement('div');el.className='scan'+(selfie?' selfie':'');
@@ -456,6 +456,7 @@ function docsSheet(){
   ${foto(1,'Frente do documento','Toque para escanear')}
   ${foto(2,'Verso do documento','Toque para escanear')}
   ${foto(3,'Selfie com o documento','Segure o documento ao lado do rosto','capture="user"')}
+  <button type="button" class="btn link" id="gal">Prefiro escolher da galeria</button>
   <div id="dm"></div><button class="btn" id="ds" style="margin-top:8px">Enviar para análise</button>`);
  let tipo='RG';
  s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{tipo=b.dataset.d;s.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
@@ -472,6 +473,7 @@ function docsSheet(){
    abrindo=false;
    if(f===false){semCamera=true;toast('Não consegui abrir a câmera. Toque de novo para escolher a foto.');return}
    if(f){const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.onchange()}}});
+ s.querySelector('#gal').onclick=e=>{semCamera=true;e.target.remove();toast('Toque em cada foto para escolher.')};
  s.querySelector('#ds').onclick=async()=>{
   const fs=[1,2,3].map(i=>s.querySelector('#f'+i).files[0]);
   const m=h=>s.querySelector('#dm').innerHTML=h;
