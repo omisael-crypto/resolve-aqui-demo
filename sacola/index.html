@@ -68,7 +68,28 @@ input:focus{outline:none;border-color:var(--g)}
 .file input{font-size:14px;max-width:100%}
 .av{width:64px;height:64px;border-radius:50%;background:#e8f7ee;color:var(--g);display:grid;place-items:center;font-weight:800;font-size:26px;overflow:hidden}
 .av img{width:100%;height:100%;object-fit:cover}
+/* acabamento */
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;resize:vertical;background:#fff}
+textarea:focus{outline:none;border-color:var(--g)}
+input[type=file]{width:100%;font-size:13px;color:var(--mut)}
+input[type=file]::file-selector-button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 14px;margin-right:10px;font:600 13px/1 inherit;color:var(--ink);cursor:pointer}
+.body{background:var(--bg);padding-top:16px}
+.top,.seg{background:#fff}
+.seg{background:var(--bg)}
+.card{border:0;box-shadow:0 1px 2px #0000000d,0 4px 14px #0000000a}
+.body h1{margin-bottom:14px}
+.body>h3{font-size:17px;margin:20px 0 10px!important}
+.hero{box-shadow:0 8px 20px #00a65033}
+.btn{transition:transform .08s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn.out:active{background:var(--bg)}
+.acoes{display:flex;gap:8px;margin-top:12px}
+.acoes .btn{flex:1}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <div id="app"><div class="center">Carregando…</div></div>
@@ -164,14 +185,14 @@ function contato(o,who){
  const cli=who==='cliente',nome=cli?o.provider_name:o.customer_name,d=String((cli?o.provider_phone:o.customer_phone)||'').replace(/\D/g,'');
  if(!d)return '';
  const n=d.length>11&&d.startsWith('55')?d:'55'+d;
- return `<p style="margin-top:6px"><b>${cli?'Sacoleiro':'Cliente'}: ${esc(nome||'')}</b> · <a href="https://wa.me/${n}" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>`}
+ return `<p style="margin-top:6px"><b>${cli?'Sacoleiro':'Cliente'}: ${esc(nome||'')}</b> </p><a class="btn out sm" style="margin-top:8px;text-decoration:none;color:#067647" href="https://wa.me/${n}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`}
 function orderRow(o,who){
  const a=o.status==='open'&&who==='cliente'?`<button class="btn out sm" data-cancel="${o.id}">Cancelar</button>`:
   who==='aceitar'?`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`:
   who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button> <button class="btn out sm" data-release="${o.id}">Desistir</button>`:'';
  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store_name)}</h3><span class="pill ${o.status==='completed'?'g':''}">${FEE_TXT[o.status]}</span></div>
   <p style="white-space:pre-wrap">${esc(o.items)}</p>
-  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${contato(o,who)}${a?`<div style="margin-top:10px">${a}</div>`:''}</div>`}
+  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${contato(o,who)}${a?`<div class="acoes">${a}</div>`:''}</div>`}
 function orderSheet(){
  const a=S.addr;
  if(!a){toast('Adicione seu endereço primeiro.');return addrSheet()}
@@ -212,6 +233,7 @@ function renderLogin(mode='entrar',note=''){
    <div class="or">ou</div>
    <button class="btn out" id="g"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.4 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.7-.4-4z"/></svg>Continuar com Google</button>
    <button class="btn link" id="sw">${novo?'Já tenho conta. Entrar':'Não tenho conta. Criar'}</button>
+   ${instalado()?'':'<button class="btn link" data-instalar type="button">Instalar no celular</button>'}
   </div>
  </div>`;
  const $=id=>document.getElementById(id);
@@ -310,12 +332,12 @@ function sacoleiroHTML(first){
  const fim=e&&e.trial_ends_at?new Date(e.trial_ends_at).toLocaleDateString('pt-BR'):null;
  return `<h1 style="font-size:24px">Olá${first?', '+esc(first):''}!</h1>
  <div class="hero"><h2>Ganhe fazendo compras</h2><p>${fim?`Você tem grátis até ${fim}. Depois, só 10% sobre o serviço (nunca sobre os produtos).`:'30 dias grátis. Depois, só 10% sobre o serviço.'}</p></div>
- <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Seu cadastro</h3><span class="pill ${st==='approved'?'g':''}">${stTxt}</span></div>
+ ${st==='approved'?'':`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Seu cadastro</h3><span class="pill ${st==='approved'?'g':''}">${stTxt}</span></div>
   <div class="row"><div class="dot on">✓</div><div class="t"><b>Conta criada</b><span>Pronto</span></div></div>
   <div class="row"><div class="dot ${docs?'on':''}">${docs?'✓':''}</div><div class="t"><b>Documento e selfie</b><span>${docs?'Enviados. Vamos conferir.':'RG ou CNH, frente e verso, e uma selfie'}</span></div>${docs?'':'<button class="btn sm" id="docs">Enviar</button>'}</div>
   <div class="row"><div class="dot"></div><div class="t"><b>Chave Pix</b><span>Para receber seus ganhos. Em breve.</span></div></div>
   <div class="row"><div class="dot"></div><div class="t"><b>Aprovação</b><span>Depois de conferir seus dados</span></div></div>
- </div>
+ </div>`}
  ${st==='approved'?`<h3 style="margin:8px 0">Pedidos abertos</h3>${S.open.length?S.open.map(o=>orderRow(o,'aceitar')).join(''):'<div class="card"><p>Nenhum pedido agora. Volte já já.</p></div>'}
  ${S.mine.length?'<h3 style="margin:8px 0">Em andamento</h3>'+S.mine.map(o=>orderRow(o,'entregar')).join(''):''}`:''}
  ${e?`<div class="card"><h3>Seu nível: ${esc(e.level)}</h3><p>Limite de crédito inicial: ${brl(e.caution_limit_cents)}. Subindo de nível, o limite aumenta até R$ 500.</p></div>`:''}`;
@@ -327,6 +349,7 @@ function perfilHTML(){
  <div class="card"><h3>Meus dados</h3><label for="pn" style="margin-top:8px">Nome</label><input id="pn" type="text" value="${esc(p.full_name||'')}"><label for="pp">Celular</label><input id="pp" type="tel" inputmode="tel" value="${esc(p.phone||'')}"><button class="btn" id="save" style="margin-top:14px">Salvar</button></div>
  <div class="card"><h3>Como você usa o Sacola</h3><p>${[p.wants_to_request&&'Pede compras',p.wants_to_provide&&'Faz compras e entregas'].filter(Boolean).join(' · ')}</p></div>
  ${p.is_admin?'<button class="btn" id="adm" style="margin-bottom:10px">Aprovar sacoleiros</button>':''}
+ ${instalado()?'':'<button class="btn out" data-instalar style="margin-bottom:10px">Instalar no celular</button>'}
  <button class="btn out" id="out">Sair</button>`;
 }
 function bindHome(){
@@ -421,6 +444,17 @@ setInterval(async()=>{
  await loadAccount();
  if(livre())renderHome();
 },20000);
+// Instalar como aplicativo
+let pedidoInstalar=null;
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedidoInstalar=e});
+addEventListener('appinstalled',()=>{pedidoInstalar=null;toast('Sacola instalado!')});
+async function instalar(){
+ if(pedidoInstalar){pedidoInstalar.prompt();await pedidoInstalar.userChoice;pedidoInstalar=null;return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ sheet(`<h2>Instalar o Sacola</h2><p class="sub">${ios?'No Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início".':'No menu do navegador (⋮), toque em "Instalar app" ou "Adicionar à tela inicial".'}</p>`)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-instalar]'))instalar()});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script>
 </body>
