@@ -1,3 +1,4 @@
+-- Este arquivo e a primeira versao. Depois dele rodar pix.sql e avisos.sql (nessa ordem).
 -- Sacola SP: pedidos. Adapta a tabela sacola_orders que ja existia no banco (nao apaga nada).
 alter table public.sacola_orders
   add column if not exists items text,

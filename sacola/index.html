@@ -99,6 +99,7 @@ input[type=file]::file-selector-button{border:1.5px solid var(--line);background
 .scan p{position:absolute;top:calc(20px + env(safe-area-inset-top));left:60px;right:60px;margin:0;color:#fff;text-align:center;font-weight:600}
 .scan .x{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;width:40px;height:40px;border:0;border-radius:50%;background:#0008;color:#fff;font-size:18px}
 .scan .disparo{position:absolute;bottom:calc(32px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:74px;height:74px;border-radius:50%;background:#fff;border:5px solid var(--g)}
+select{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;background:#fff}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -172,6 +173,86 @@ async function route(){
 }
 function renderFail(e){$app.innerHTML=`<div class="screen">${LOGO}<div class="grow"></div><div class="err">${esc(msg(e))}</div><button class="btn" id="r">Tentar de novo</button><button class="btn link" id="o">Sair</button></div>`;
  document.getElementById('r').onclick=route;document.getElementById('o').onclick=()=>sb.auth.signOut()}
+/* ---------- PIX ---------- */
+const LIMITE_PEDIDO=10000;
+function pixCRC(s){let c=0xFFFF;for(const ch of s){c^=ch.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')}
+function pixCodigo(chave,nome,cidade,centavos){
+ const t=(id,v)=>id+String(v.length).padStart(2,'0')+v;
+ const limpo=(s,n,p)=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9 ]/g,'').trim().slice(0,n)||p;
+ const base=t('00','01')+t('26',t('00','br.gov.bcb.pix')+t('01',chave))+'52040000'+'5303986'+(centavos?t('54',(centavos/100).toFixed(2)):'')+'5802BR'+t('59',limpo(nome,25,'SACOLA'))+t('60',limpo(cidade,15,'RIBEIRAO PRETO'))+t('62',t('05','***'))+'6304';
+ return base+pixCRC(base)}
+function pixChave(tipo,v){
+ v=v.trim();const d=v.replace(/\D/g,'');
+ if(tipo==='celular'){const n=d.length>11&&d.startsWith('55')?d.slice(2):d;return n.length===11?'+55'+n:null}
+ if(tipo==='doc')return d.length===11||d.length===14?d:null;
+ if(tipo==='email')return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)&&v.length<=77?v.toLowerCase():null;
+ return /^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(v)?v.toLowerCase():null}
+function centavos(v){v=String(v).replace(/[^\d.,]/g,'');if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');const n=Math.round(Number(v)*100);return Number.isFinite(n)?n:0}
+async function copiar(txt){
+ try{await navigator.clipboard.writeText(txt);toast('Pix copiado! Cole no app do seu banco.')}
+ catch(e){sheet(`<h2>Pix copia e cola</h2><p class="sub">Copie o código abaixo e cole no app do banco.</p><textarea rows="5" readonly style="width:100%" onfocus="this.select()">${esc(txt)}</textarea>`)}}
+function pixSheet(){
+ const s=sheet(`<h2>Sua chave Pix</h2><p class="sub">Os clientes pagam direto para você. A chave aparece para o cliente do pedido que você aceitar.</p>
+  <label for="kt">Tipo de chave</label><select id="kt"><option value="celular">Celular</option><option value="doc">CPF ou CNPJ</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option></select>
+  <label for="kv">Chave</label><input id="kv" type="text" autocomplete="off">
+  <div id="km"></div><button class="btn" id="ks" style="margin-top:14px">Salvar chave</button>`);
+ s.querySelector('#ks').onclick=async()=>{
+  const k=pixChave(s.querySelector('#kt').value,s.querySelector('#kv').value),m=x=>s.querySelector('#km').innerHTML=`<div class="err">${x}</div>`;
+  if(!k)return m('Essa chave não parece certa para o tipo escolhido.');
+  const {error}=await sb.rpc('sacola_set_pix',{p_key:k});
+  if(error)return m(esc(msg(error)));
+  s.remove();await loadAccount();renderHome();toast('Chave Pix salva!')};
+}
+function entregaSheet(id){
+ const o=S.mine.find(x=>x.id===id)||{};
+ const s=sheet(`<h2>Finalizar entrega</h2><label for="vc">Quanto deu a compra? (sem a entrega)</label><input id="vc" type="text" inputmode="decimal" placeholder="Ex.: 52,30">
+  <p class="sub" style="margin:10px 0 0">O cliente vê o total: compra + ${brl(o.service_fee_cents||1500)} de entrega.</p>
+  <div id="em2"></div><button class="btn" id="fz" style="margin-top:14px">Entreguei</button>`);
+ s.querySelector('#fz').onclick=async()=>{
+  const v=centavos(s.querySelector('#vc').value);
+  if(!v||v>500000){s.querySelector('#em2').innerHTML='<div class="err">Digite o valor da compra.</div>';return}
+  s.querySelector('#fz').disabled=true;s.remove();await orderAct2('sacola_finish_order',{p_id:id,p_products_cents:v},'Entrega concluída!')};
+}
+async function orderAct2(fn,args,ok){const {error}=await sb.rpc(fn,args);toast(error?msg(error):ok);await loadAccount();renderHome()}
+function pagamento(o,who){
+ if(o.status!=='completed'||!o.final_products_cents)return '';
+ const total=o.final_products_cents+o.service_fee_cents;
+ const conta=`<p style="margin-top:6px">Compra ${brl(o.final_products_cents)} + entrega ${brl(o.service_fee_cents)} = <b>${brl(total)}</b></p>`;
+ if(who!=='cliente')return conta;
+ return conta+(o.provider_pix?`<div class="acoes"><button class="btn sm" data-pix="${esc(pixCodigo(o.provider_pix,o.provider_name,'Ribeirão Preto',total))}">Copiar Pix de ${brl(total)}</button></div><p style="margin-top:6px">Recebe: ${esc(o.provider_name||'')}. Já pagou? Não precisa pagar de novo.</p>`:'<p>Pague direto ao sacoleiro.</p>')}
+function ganhosHTML(){
+ const d=S.done||[],ganho=d.reduce((t,o)=>t+o.service_fee_cents-(o.commission_cents||0),0),deve=d.reduce((t,o)=>t+(o.commission_paid_at?0:o.commission_cents||0),0);
+ const app=S.app||{},k=(S.priv||{}).pix_key;
+ return `<div class="card"><h3>Seus ganhos</h3><p>${d.length} ${d.length===1?'entrega':'entregas'} · <b>${brl(ganho)}</b> em taxas de entrega</p>
+  ${deve?`<p style="margin-top:8px">Taxa do app a pagar: <b>${brl(deve)}</b></p>${app.pix_key?`<div class="acoes"><button class="btn out sm" data-pix="${esc(pixCodigo(app.pix_key,app.pix_name,app.pix_city,deve))}">Copiar Pix da taxa</button></div>`:'<p>O pagamento da taxa será liberado em breve.</p>'}`:''}</div>
+ <div class="card"><h3>Sua chave Pix</h3><p>${k?esc(k):'Cadastre para o cliente te pagar pelo app.'}</p><button class="btn ${k?'out ':''}sm" id="pix" style="margin-top:10px">${k?'Trocar chave':'Cadastrar chave'}</button></div>`}
+/* ---------- AVISOS ---------- */
+const avisosLigados=()=>'Notification' in window&&Notification.permission==='granted'&&localStorage.getItem('sacola_avisos')===S.user.id;
+async function ativarAvisos(){
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return toast('Neste celular, instale o app primeiro e tente de novo.');
+ try{
+  if(await Notification.requestPermission()!=='granted')return toast('Os avisos estão bloqueados no navegador.');
+  const {data,error}=await sb.functions.invoke('avisos',{body:{action:'key'}});if(error||!data||!data.key)throw error||new Error('sem chave');
+  const b=atob(data.key.replace(/-/g,'+').replace(/_/g,'/')),key=Uint8Array.from(b,c=>c.charCodeAt(0));
+  const reg=await navigator.serviceWorker.ready;
+  const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
+  const r=await sb.from('push_subs').upsert({endpoint:sub.endpoint,user_id:S.user.id});if(r.error)throw r.error;
+  localStorage.setItem('sacola_avisos',S.user.id);toast('Avisos ligados!');renderHome();
+ }catch(e){toast('Não consegui ligar os avisos.')}
+}
+async function desligarAvisos(){
+ try{const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(e){}
+ localStorage.removeItem('sacola_avisos')}
+async function comissoes(s){
+ const box=s.firstElementChild,show=x=>box.innerHTML='<h2>Taxas a receber</h2>'+x;
+ const {data,error}=await sb.rpc('sacola_commissions');
+ if(error)return show(`<div class="err">${esc(msg(error))}</div>`);
+ if(!data.length)return show('<p class="sub">Ninguém devendo.</p>');
+ show(data.map(x=>`<div class="card"><h3>${esc(x.name)}</h3><p>${brl(x.cents)}</p><button class="btn sm" data-pago="${x.provider_id}" data-v="${x.cents}" style="margin-top:8px">Recebi o Pix</button></div>`).join(''));
+ box.querySelectorAll('[data-pago]').forEach(b=>b.onclick=async()=>{if(!confirm('Confirmar que você recebeu esse valor?'))return;
+  const r=await sb.rpc('sacola_commission_paid',{p_provider:b.dataset.pago,p_cents:Number(b.dataset.v)});toast(r.error?msg(r.error):'Marcado como pago.');comissoes(s)});
+}
 async function loadAccount(){
  const u=S.user.id;
  const [a,pr]=await Promise.all([
@@ -182,12 +263,13 @@ async function loadAccount(){
  if(S.provider){
   const [e,pp]=await Promise.all([
    sb.from('provider_enrollments').select('*').eq('provider_id',u).eq('app','sacola').maybeSingle(),
-   sb.from('provider_private').select('document_type,document_front_path,document_back_path,selfie_path').eq('provider_id',u).maybeSingle()]);
+   sb.from('provider_private').select('document_type,document_front_path,document_back_path,selfie_path,pix_key').eq('provider_id',u).maybeSingle()]);
   S.enroll=e.data;S.priv=pp.data;
   if(!S.enroll){await sb.rpc('join_app_as_provider',{p_app:'sacola'});
    const e2=await sb.from('provider_enrollments').select('*').eq('provider_id',u).eq('app','sacola').maybeSingle();S.enroll=e2.data}
  }
- S.orders=[];S.open=[];S.mine=[];
+ S.orders=[];S.open=[];S.mine=[];S.done=[];
+ S.app=(await sb.from('app_settings').select('pix_key,pix_name,pix_city').eq('app','sacola').maybeSingle()).data;
  if(S.profile.wants_to_request){
   const r=await sb.from('sacola_orders').select('*').eq('customer_id',u).order('created_at',{ascending:false}).limit(20);
   S.orders=r.data||[]}
@@ -195,7 +277,8 @@ async function loadAccount(){
   const [o,m]=await Promise.all([
    sb.from('sacola_orders').select('*').eq('status','open').neq('customer_id',u).order('created_at').limit(20),
    sb.from('sacola_orders').select('*').eq('provider_id',u).eq('status','accepted').order('created_at')]);
-  S.open=o.data||[];S.mine=m.data||[]}
+  S.open=o.data||[];S.mine=m.data||[];
+  S.done=(await sb.from('sacola_orders').select('*').eq('provider_id',u).eq('status','completed').order('completed_at',{ascending:false}).limit(500)).data||[]}
 }
 const FEE_TXT={open:'Procurando sacoleiro',accepted:'Sacoleiro a caminho',delivered:'Entregue',completed:'Entregue',cancelled:'Cancelado'};
 function contato(o,who){
@@ -206,11 +289,11 @@ function contato(o,who){
  return `<p style="margin-top:6px"><b>${cli?'Sacoleiro':'Cliente'}: ${esc(nome||'')}</b> </p><a class="btn out sm" style="margin-top:8px;text-decoration:none;color:#067647" href="https://wa.me/${n}" target="_blank" rel="noopener">Chamar no WhatsApp</a>`}
 function orderRow(o,who){
  const a=o.status==='open'&&who==='cliente'?`<button class="btn out sm" data-cancel="${o.id}">Cancelar</button>`:
-  who==='aceitar'?`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`:
+  who==='aceitar'?((o.estimated_products_cents||0)>((S.enroll||{}).caution_limit_cents||0)?'<p>Acima do seu limite de compras.</p>':`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`):
   who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button> <button class="btn out sm" data-release="${o.id}">Desistir</button>`:'';
  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store_name)}</h3><span class="pill ${o.status==='completed'?'g':''}">${FEE_TXT[o.status]}</span></div>
   <p style="white-space:pre-wrap">${esc(o.items)}</p>
-  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${contato(o,who)}${a?`<div class="acoes">${a}</div>`:''}</div>`}
+  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${o.estimated_products_cents&&o.status!=='completed'?`<p>Compra de mais ou menos ${brl(o.estimated_products_cents)}</p>`:''}${pagamento(o,who)}${contato(o,who)}${a?`<div class="acoes">${a}</div>`:''}</div>`}
 function orderSheet(){
  const a=S.addr;
  if(!a){toast('Adicione seu endereço primeiro.');return addrSheet()}
@@ -218,14 +301,18 @@ function orderSheet(){
  const s=sheet(`<h2>Novo pedido</h2>
   <label for="o1">Onde comprar?</label><input id="o1" type="text" placeholder="Ex.: Mercado Dia, Farmácia…">
   <label for="o2">O que comprar?</label><textarea id="o2" rows="4" placeholder="Ex.: 1 leite, 2 pães, 1 dipirona" style="width:100%"></textarea>
+  <label for="o3">Quanto deve dar a compra? (até R$ 100)</label><input id="o3" type="text" inputmode="decimal" placeholder="Ex.: 40,00">
   <p class="sub" style="margin:12px 0 0">Entrega em: ${esc(txt)}</p>
   <p class="sub" style="margin:4px 0 0">Taxa de entrega: ${brl(1500)}. Os produtos você paga ao sacoleiro.</p>
   <div id="om"></div><button class="btn" id="os" style="margin-top:14px">Pedir</button>`);
  s.querySelector('#os').onclick=async()=>{
   const st=s.querySelector('#o1').value.trim(),it=s.querySelector('#o2').value.trim();
   if(st.length<2||it.length<2){s.querySelector('#om').innerHTML='<div class="err">Diga onde e o que comprar.</div>';return}
+  const est=centavos(s.querySelector('#o3').value);
+  if(!est||est>LIMITE_PEDIDO){s.querySelector('#om').innerHTML='<div class="err">Diga o valor aproximado da compra, até R$ 100.</div>';return}
   s.querySelector('#os').disabled=true;
-  const {error}=await sb.rpc('sacola_create_order',{p_store:st,p_items:it,p_address:txt});
+  const {data:novo,error}=await sb.rpc('sacola_create_order',{p_store:st,p_items:it,p_address:txt,p_estimate:est});
+  if(!error)sb.functions.invoke('avisos',{body:{action:'notify',order_id:novo}}).catch(()=>{});
   if(error){s.querySelector('#om').innerHTML=`<div class="err">${esc(msg(error))}</div>`;s.querySelector('#os').disabled=false;return}
   s.remove();await loadAccount();renderHome();toast('Pedido enviado!')};
 }
@@ -388,19 +475,20 @@ function sacoleiroHTML(first){
  const e=S.enroll,pv=S.provider,pr=S.priv||{};
  const docs=!!(pr.document_front_path&&pr.document_back_path&&pr.selfie_path);
  const st=pv?pv.status:'pending';
- const stTxt={pending:'Cadastro em análise',under_review:'Em análise',approved:'Aprovado',rejected:'Não aprovado',suspended:'Suspenso'}[st]||st;
+ const stTxt={pending:docs?'Cadastro em análise':'Falta enviar documentos',under_review:'Em análise',approved:'Aprovado',rejected:'Não aprovado',suspended:'Suspenso'}[st]||st;
  const fim=e&&e.trial_ends_at?new Date(e.trial_ends_at).toLocaleDateString('pt-BR'):null;
  return `<h1 style="font-size:24px">Olá${first?', '+esc(first):''}!</h1>
  <div class="hero"><h2>Ganhe fazendo compras</h2><p>${fim?`Sem taxa do app até ${fim}. Depois, o app fica com R$ 1,50 de cada entrega de R$ 15.`:'30 dias sem taxa do app. Depois, o app fica com R$ 1,50 de cada entrega de R$ 15.'}</p></div>
  ${st==='approved'?'':`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Seu cadastro</h3><span class="pill ${st==='approved'?'g':''}">${stTxt}</span></div>
   <div class="row"><div class="dot on">✓</div><div class="t"><b>Conta criada</b><span>Pronto</span></div></div>
   <div class="row"><div class="dot ${docs?'on':''}">${docs?'✓':''}</div><div class="t"><b>Documento e selfie</b><span>${docs?'Enviados. Vamos conferir.':'RG ou CNH, frente e verso, e uma selfie'}</span></div>${docs?'':'<button class="btn sm" id="docs">Enviar</button>'}</div>
-  <div class="row"><div class="dot"></div><div class="t"><b>Chave Pix</b><span>Para receber seus ganhos. Em breve.</span></div></div>
+  <div class="row"><div class="dot ${pr.pix_key?'on':''}">${pr.pix_key?'✓':''}</div><div class="t"><b>Chave Pix</b><span>${pr.pix_key?'Cadastrada':'Para o cliente te pagar'}</span></div>${pr.pix_key?'':'<button class="btn sm" id="pix">Cadastrar</button>'}</div>
   <div class="row"><div class="dot"></div><div class="t"><b>Aprovação</b><span>Depois de conferir seus dados</span></div></div>
  </div>`}
- ${st==='approved'?`<h3 style="margin:8px 0">Pedidos abertos</h3>${S.open.length?S.open.map(o=>orderRow(o,'aceitar')).join(''):'<div class="card"><p>Nenhum pedido agora. Volte já já.</p></div>'}
- ${S.mine.length?'<h3 style="margin:8px 0">Em andamento</h3>'+S.mine.map(o=>orderRow(o,'entregar')).join(''):''}`:''}
- ${e?`<div class="card"><h3>Seu nível: ${esc(e.level)}</h3><p>Limite de crédito inicial: ${brl(e.caution_limit_cents)}. Subindo de nível, o limite aumenta até R$ 500.</p></div>`:''}`;
+ ${st==='approved'?`${avisosLigados()?'<div class="card"><p>Avisos de pedido novo ligados.</p></div>':'<button class="btn out" id="avisos" style="margin-bottom:12px">Ligar avisos de pedido novo</button>'}<h3 style="margin:8px 0">Pedidos abertos</h3>${S.open.length?S.open.map(o=>orderRow(o,'aceitar')).join(''):'<div class="card"><p>Nenhum pedido agora. Volte já já.</p></div>'}
+ ${S.mine.length?'<h3 style="margin:8px 0">Em andamento</h3>'+S.mine.map(o=>orderRow(o,'entregar')).join(''):''}
+ ${ganhosHTML()}${S.done.length?'<h3 style="margin:8px 0">Histórico</h3>'+S.done.slice(0,20).map(o=>orderRow(o,'feito')).join(''):''}`:''}
+ ${e?`<div class="card"><h3>Seu limite de compras</h3><p>Até ${brl(e.caution_limit_cents)} por pedido.</p></div>`:''}`;
 }
 function perfilHTML(){
  const p=S.profile,ini=(p.full_name||S.user.email||'?').trim()[0].toUpperCase();
@@ -408,13 +496,17 @@ function perfilHTML(){
  return `<div style="display:flex;gap:14px;align-items:center;margin:8px 0 18px"><div class="av">${av?`<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">`:esc(ini)}</div><div><h2 style="margin:0">${esc(p.full_name||'Sem nome')}</h2><span style="color:var(--mut);font-size:14px">${esc(S.user.email||'')}</span></div></div>
  <div class="card"><h3>Meus dados</h3><label for="pn" style="margin-top:8px">Nome</label><input id="pn" type="text" value="${esc(p.full_name||'')}"><label for="pp">Celular</label><input id="pp" type="tel" inputmode="tel" value="${esc(p.phone||'')}"><button class="btn" id="save" style="margin-top:14px">Salvar</button></div>
  <div class="card"><h3>Como você usa o Sacola</h3><p>${[p.wants_to_request&&'Pede compras',p.wants_to_provide&&'Faz compras e entregas'].filter(Boolean).join(' · ')}</p></div>
- ${p.is_admin?'<button class="btn" id="adm" style="margin-bottom:10px">Aprovar sacoleiros</button>':''}
+ ${p.is_admin?'<button class="btn" id="adm" style="margin-bottom:10px">Aprovar sacoleiros</button><button class="btn out" id="com" style="margin-bottom:10px">Taxas a receber</button>':''}
  ${instalado()?'':'<button class="btn out" data-instalar style="margin-bottom:10px">Instalar no celular</button>'}
  <button class="btn out" id="out">Sair</button>`;
 }
 function bindHome(){
  const $=id=>document.getElementById(id);
- if($('out'))$('out').onclick=async()=>{await sb.auth.signOut()};
+ if($('out'))$('out').onclick=async()=>{await desligarAvisos();await sb.auth.signOut()};
+ if($('com'))$('com').onclick=()=>comissoes(sheet('<h2>Taxas a receber</h2><p class="sub">Carregando…</p>'));
+ if($('pix'))$('pix').onclick=pixSheet;
+ if($('avisos'))$('avisos').onclick=ativarAvisos;
+ $app.querySelectorAll('[data-pix]').forEach(b=>b.onclick=()=>copiar(b.dataset.pix));
  if($('save'))$('save').onclick=async()=>{const n=$('pn').value.trim();if(n.length<3)return toast('Escreva seu nome.');
   const {error}=await sb.from('profiles').update({full_name:n,phone:$('pp').value.trim()}).eq('id',S.user.id);
   if(error)return toast(msg(error));S.profile.full_name=n;S.profile.phone=$('pp').value.trim();toast('Salvo!');renderHome()};
@@ -424,7 +516,7 @@ function bindHome(){
  $app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>orderAct('sacola_cancel_order',b.dataset.cancel,'Pedido cancelado.'));
  $app.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>orderAct('sacola_accept_order',b.dataset.accept,'Pedido aceito!'));
  $app.querySelectorAll('[data-release]').forEach(b=>b.onclick=()=>{if(confirm('Desistir deste pedido?'))orderAct('sacola_release_order',b.dataset.release,'Pedido devolvido.')});
- $app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>orderAct('sacola_finish_order',b.dataset.finish,'Entrega concluída!'));
+ $app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>entregaSheet(b.dataset.finish));
  if($('docs'))$('docs').onclick=docsSheet;
 }
 async function adminList(s){
