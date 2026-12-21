@@ -121,6 +121,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 <script>
 const SB_URL='https://apktgfxhdqpnjhyrzkdi.supabase.co';
 const SB_KEY='sb_publishable_JCXsJlgDniyRJ3Y9Fb_9Aw_Wy_yYz8j';
+// lido antes do cliente, que apaga o link depois de usar
+const RECUP=/type=recovery/.test(location.hash), LINK_RUIM=/error_code=|error=access_denied/.test(location.hash);
 const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $app=document.getElementById('app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -139,6 +141,7 @@ function msg(e){const m=(e&&e.message)||String(e);
  if(/Invalid login/i.test(m))return 'E-mail ou senha incorretos.';
  if(/already registered|already been registered/i.test(m))return 'Esse e-mail já tem conta. Toque em "Entrar".';
  if(/Email not confirmed/i.test(m))return 'Falta confirmar o e-mail. Abra o e-mail que enviamos.';
+ if(/different from the old/i.test(m))return 'Use uma senha diferente da antiga.';
  if(/at least 6|weak/i.test(m))return 'A senha precisa ter pelo menos 6 caracteres.';
  if(/rate limit|too many/i.test(m))return 'Muitas tentativas. Espere alguns minutos.';
  if(/valid email|invalid format/i.test(m))return 'Esse e-mail não parece certo.';
@@ -147,9 +150,10 @@ function msg(e){const m=(e&&e.message)||String(e);
 
 async function boot(){
  fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{S.googleOn=!!(j.external&&j.external.google)}).catch(()=>{});
- sb.auth.onAuthStateChange((ev,s)=>{ if(ev==='SIGNED_OUT'){S.user=null;renderLogin()} });
+ sb.auth.onAuthStateChange((ev,s)=>{ if(ev==='SIGNED_OUT'){S.user=null;renderLogin()} if(ev==='PASSWORD_RECOVERY'&&!document.getElementById('nova')){S.user=s.user;renderNovaSenha()} });
  const {data:{session}}=await sb.auth.getSession();
- if(session){S.user=session.user;await route()}else renderLogin();
+ if(session){S.user=session.user;if(RECUP)renderNovaSenha();else await route()}
+ else renderLogin('entrar',LINK_RUIM?'<div class="err">Esse link não vale mais. Peça outro em "Esqueci a senha".</div>':'');
 }
 async function route(){
  $app.innerHTML='<div class="center">Carregando…</div>';
@@ -241,6 +245,7 @@ function renderLogin(mode='entrar',note=''){
    <form id="f" novalidate>
     <label for="em">E-mail</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
     <label for="pw">Senha</label><input id="pw" type="password" autocomplete="${novo?'new-password':'current-password'}" placeholder="mínimo 6 caracteres">
+    ${novo?'':'<button type="button" class="btn link" id="esq" style="justify-content:flex-end;padding:0;min-height:36px;font-size:14px">Esqueci a senha</button>'}
     <div id="msg">${note}</div>
     <button class="btn" id="go" style="margin-top:16px">${novo?'Criar conta':'Entrar'}</button>
    </form>
@@ -252,6 +257,7 @@ function renderLogin(mode='entrar',note=''){
  </div>`;
  const $=id=>document.getElementById(id);
  $('sw').onclick=()=>renderLogin(novo?'entrar':'criar');
+ if($('esq'))$('esq').onclick=()=>renderEsqueci($('em').value.trim());
  $('g').onclick=async()=>{
   if(S.googleOn===false){$('msg').innerHTML='<div class="err">O login com Google ainda não foi ligado. Use o e-mail por enquanto.</div>';return}
   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
@@ -271,6 +277,42 @@ function renderLogin(mode='entrar',note=''){
    if(error){$('msg').innerHTML=`<div class="err">${esc(msg(error))}</div>`;$('go').disabled=false;return}
    S.user=data.user;route();
   }};
+}
+
+/* ---------- SENHA ---------- */
+function renderEsqueci(email=''){
+ $app.innerHTML=`<div class="screen">${LOGO}
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+   <h1>Esqueci a senha</h1><p class="sub">Digite seu e-mail. Mandamos um link para criar outra senha.</p>
+   <form id="f" novalidate><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" inputmode="email" placeholder="voce@email.com">
+    <div id="msg"></div><button class="btn" id="go" style="margin-top:16px">Enviar link</button></form>
+   <button class="btn link" id="vt">Voltar</button>
+  </div></div>`;
+ const $=id=>document.getElementById(id);$('em').value=email;
+ $('vt').onclick=()=>renderLogin();
+ $('f').onsubmit=async e=>{e.preventDefault();
+  const em=$('em').value.trim();
+  if(!em){$('msg').innerHTML='<div class="err">Digite seu e-mail.</div>';return}
+  $('go').disabled=true;
+  const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  $('msg').innerHTML=error?`<div class="err">${esc(msg(error))}</div>`:'<div class="ok">Se esse e-mail tiver conta, o link chega em alguns minutos. Olhe também o spam.</div>';
+  $('go').disabled=false};
+}
+function renderNovaSenha(){
+ $app.innerHTML=`<div class="screen">${LOGO}
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+   <h1>Criar nova senha</h1><p class="sub">Depois é só usar ela para entrar.</p>
+   <form id="nova" novalidate><label for="pw">Nova senha</label><input id="pw" type="password" autocomplete="new-password" placeholder="mínimo 6 caracteres">
+    <div id="msg"></div><button class="btn" id="go" style="margin-top:16px">Salvar senha</button></form>
+  </div></div>`;
+ const $=id=>document.getElementById(id);
+ $('nova').onsubmit=async e=>{e.preventDefault();
+  const password=$('pw').value;
+  if(password.length<6){$('msg').innerHTML='<div class="err">A senha precisa ter pelo menos 6 caracteres.</div>';return}
+  $('go').disabled=true;
+  const {error}=await sb.auth.updateUser({password});
+  if(error){$('msg').innerHTML=`<div class="err">${esc(msg(error))}</div>`;$('go').disabled=false;return}
+  toast('Senha trocada!');route()};
 }
 
 /* ---------- CADASTRO (primeira vez) ---------- */
