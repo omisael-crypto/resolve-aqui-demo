@@ -326,6 +326,7 @@ function perfilHTML(){
  return `<div style="display:flex;gap:14px;align-items:center;margin:8px 0 18px"><div class="av">${av?`<img src="${esc(av)}" alt="" referrerpolicy="no-referrer">`:esc(ini)}</div><div><h2 style="margin:0">${esc(p.full_name||'Sem nome')}</h2><span style="color:var(--mut);font-size:14px">${esc(S.user.email||'')}</span></div></div>
  <div class="card"><h3>Meus dados</h3><label for="pn" style="margin-top:8px">Nome</label><input id="pn" type="text" value="${esc(p.full_name||'')}"><label for="pp">Celular</label><input id="pp" type="tel" inputmode="tel" value="${esc(p.phone||'')}"><button class="btn" id="save" style="margin-top:14px">Salvar</button></div>
  <div class="card"><h3>Como você usa o Sacola</h3><p>${[p.wants_to_request&&'Pede compras',p.wants_to_provide&&'Faz compras e entregas'].filter(Boolean).join(' · ')}</p></div>
+ ${p.is_admin?'<button class="btn" id="adm" style="margin-bottom:10px">Aprovar sacoleiros</button>':''}
  <button class="btn out" id="out">Sair</button>`;
 }
 function bindHome(){
@@ -336,10 +337,38 @@ function bindHome(){
   if(error)return toast(msg(error));S.profile.full_name=n;S.profile.phone=$('pp').value.trim();toast('Salvo!');renderHome()};
  if($('addr'))$('addr').onclick=addrSheet;
  if($('neworder'))$('neworder').onclick=orderSheet;
+ if($('adm'))$('adm').onclick=()=>adminList(sheet('<h2>Aprovar sacoleiros</h2><p class="sub">Carregando…</p>'));
  $app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>orderAct('sacola_cancel_order',b.dataset.cancel,'Pedido cancelado.'));
  $app.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>orderAct('sacola_accept_order',b.dataset.accept,'Pedido aceito!'));
  $app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>orderAct('sacola_finish_order',b.dataset.finish,'Entrega concluída!'));
  if($('docs'))$('docs').onclick=docsSheet;
+}
+async function adminList(s){
+ const box=s.firstElementChild,show=h=>box.innerHTML='<h2>Aprovar sacoleiros</h2>'+h;
+ const fail=e=>show(`<div class="err">${esc(msg(e))}</div>`);
+ const {data:pv,error}=await sb.from('providers').select('id').in('status',['pending','under_review']);
+ if(error)return fail(error);
+ if(!pv.length)return show('<p class="sub">Ninguém esperando aprovação.</p>');
+ const ids=pv.map(x=>x.id);
+ const [a,b]=await Promise.all([
+  sb.from('profiles').select('id,full_name,phone').in('id',ids),
+  sb.from('provider_private').select('provider_id,document_type,document_front_path,document_back_path,selfie_path').in('provider_id',ids)]);
+ if(a.error||b.error)return fail(a.error||b.error);
+ const docs=id=>{const d=(b.data||[]).find(x=>x.provider_id===id)||{};return [d.document_front_path,d.document_back_path,d.selfie_path].filter(Boolean)};
+ show(ids.map(id=>{const p=a.data.find(x=>x.id===id)||{},ok=docs(id).length===3;
+  return `<div class="card"><h3>${esc(p.full_name||'Sem nome')}</h3><p>${esc(p.phone||'Sem celular')}</p>
+   ${ok?`<button class="btn link sm" data-ver="${id}" style="padding:0">Ver documentos</button><div></div>
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm" data-sim="${id}">Aprovar</button><button class="btn out sm" data-nao="${id}">Recusar</button></div>`:'<p>Ainda não enviou os documentos.</p>'}</div>`}).join(''));
+ box.querySelectorAll('[data-ver]').forEach(btn=>btn.onclick=async()=>{
+  const {data,error}=await sb.storage.from('documentos').createSignedUrls(docs(btn.dataset.ver),600);
+  if(error)return toast(msg(error));
+  btn.nextElementSibling.innerHTML=data.map(x=>x.signedUrl?`<img src="${esc(x.signedUrl)}" alt="Documento" style="width:100%;margin-top:8px;border-radius:8px">`:'<p>Foto não encontrada.</p>').join('')});
+ const decide=async(id,status,aviso)=>{
+  const {data,error}=await sb.from('providers').update({status,verification:status,verified_at:status==='approved'?new Date().toISOString():null}).eq('id',id).select('id');
+  if(error||!data.length)return toast(error?msg(error):'Sem permissão para isso.');
+  toast(aviso);adminList(s)};
+ box.querySelectorAll('[data-sim]').forEach(x=>x.onclick=()=>decide(x.dataset.sim,'approved','Sacoleiro aprovado!'));
+ box.querySelectorAll('[data-nao]').forEach(x=>x.onclick=()=>decide(x.dataset.nao,'rejected','Sacoleiro recusado.'));
 }
 function sheet(html){const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div>${html}</div>`;s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);return s}
 function addrSheet(){
