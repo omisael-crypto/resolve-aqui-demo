@@ -85,6 +85,12 @@ input[type=file]::file-selector-button{border:1.5px solid var(--line);background
 .btn.out:active{background:var(--bg)}
 .acoes{display:flex;gap:8px;margin-top:12px}
 .acoes .btn{flex:1}
+.foto{display:flex;align-items:center;gap:14px;border:1.5px dashed #cfcfcf;border-radius:16px;padding:12px;margin:0 0 10px;cursor:pointer;color:var(--ink)}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
+.foto i{width:56px;height:56px;border-radius:12px;background:#e8f7ee center/cover;color:var(--g);display:grid;place-items:center;font:400 28px/1 system-ui;flex:none}
+.foto b{display:block;font-size:15px}.foto small{font-size:13px;font-weight:400;color:var(--mut)}
+.foto.ok-foto{border:1.5px solid var(--g);background:#f4fbf7}
+.foto:focus-within{border-color:var(--g)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffffff">
@@ -272,7 +278,7 @@ async function renderOnboarding(){
   <button class="choice" id="c1"><div class="ic">${ICON.bag}</div><div><b>Quero pedir compras</b><span>Alguém compra e entrega pra mim</span></div><i class="tick"></i></button>
   <button class="choice" id="c2"><div class="ic">${ICON.moto}</div><div><b>Quero fazer compras e entregas</b><span>Ganhe dinheiro com seu tempo</span></div><i class="tick"></i></button>
   <label for="nm">Seu nome</label><input id="nm" type="text" value="${esc(nm)}" autocomplete="name" placeholder="Nome completo">
-  <label for="ph">Celular (opcional)</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999">
+  <label for="ph">Celular com DDD</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999">
   <label class="chk"><input type="checkbox" id="tm"><span>Li e aceito os termos de uso e a política de privacidade.</span></label>
   <div id="msg"></div>
   <div class="grow"></div>
@@ -287,9 +293,10 @@ async function renderOnboarding(){
   const bad=m=>{$('msg').innerHTML=`<div class="err">${m}</div>`};
   if(!st.req&&!st.prov)return bad('Escolha pelo menos uma opção.');
   if(name.length<3)return bad('Escreva seu nome.');
+  if($('ph').value.replace(/\D/g,'').length<10)return bad('Escreva seu celular com DDD.');
   if(!$('tm').checked)return bad('Aceite os termos para continuar.');
   $('go').disabled=true;$('msg').innerHTML='';
-  let r=await sb.from('profiles').update({full_name:name,phone:$('ph').value.trim()||null}).eq('id',S.user.id);
+  let r=await sb.from('profiles').update({full_name:name,phone:$('ph').value.trim()}).eq('id',S.user.id);
   if(!r.error)r=await sb.rpc('complete_onboarding',{p_request:st.req,p_provide:st.prov,p_terms:S.terms.map(x=>x.id)});
   if(!r.error&&st.prov)r=await sb.rpc('join_app_as_provider',{p_app:'sacola'});
   if(r.error){bad(esc(msg(r.error)));$('go').disabled=false;return}
@@ -411,15 +418,18 @@ function addrSheet(){
   s.remove();await loadAccount();renderHome();toast('Endereço salvo!')};
 }
 function docsSheet(){
- const s=sheet(`<h2>Documento e selfie</h2><p class="sub">Usamos só para confirmar quem você é. Ninguém além de você e da equipe vê.</p>
-  <label>Tipo</label><div style="display:flex;gap:8px"><button class="btn out sm on" data-d="RG">RG</button><button class="btn out sm" data-d="CNH">CNH</button></div>
-  <label>Frente</label><input type="file" id="f1" accept="image/*">
-  <label>Verso</label><input type="file" id="f2" accept="image/*">
-  <label>Selfie segurando o documento</label><input type="file" id="f3" accept="image/*" capture="user">
-  <div id="dm"></div><button class="btn" id="ds" style="margin-top:14px">Enviar</button>`);
+ const foto=(n,t,d,extra='')=>`<label class="foto"><input type="file" id="f${n}" accept="image/*" ${extra}><i>+</i><span><b>${t}</b><small>${d}</small></span></label>`;
+ const s=sheet(`<h2>Documento e selfie</h2><p class="sub">Só para confirmar quem você é. Apenas você e a equipe veem.</p>
+  <div class="seg" style="margin:0 0 12px"><button type="button" data-d="RG" class="on">RG</button><button type="button" data-d="CNH">CNH</button></div>
+  ${foto(1,'Frente do documento','Toque para tirar a foto')}
+  ${foto(2,'Verso do documento','Toque para tirar a foto')}
+  ${foto(3,'Selfie com o documento','Segure o documento ao lado do rosto','capture="user"')}
+  <div id="dm"></div><button class="btn" id="ds" style="margin-top:8px">Enviar para análise</button>`);
  let tipo='RG';
- s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{tipo=b.dataset.d;s.querySelectorAll('[data-d]').forEach(x=>x.style.borderColor=x===b?'var(--g)':'');});
- s.querySelector('[data-d="RG"]').style.borderColor='var(--g)';
+ s.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{tipo=b.dataset.d;s.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+ s.querySelectorAll('.foto input').forEach(inp=>inp.onchange=()=>{const f=inp.files[0],box=inp.parentElement,i=box.querySelector('i');
+  box.classList.toggle('ok-foto',!!f);i.style.backgroundImage=f?`url(${URL.createObjectURL(f)})`:'';i.textContent=f?'':'+';
+  if(f)box.querySelector('small').textContent='Foto escolhida. Toque para trocar.'});
  s.querySelector('#ds').onclick=async()=>{
   const fs=[1,2,3].map(i=>s.querySelector('#f'+i).files[0]);
   const m=h=>s.querySelector('#dm').innerHTML=h;
