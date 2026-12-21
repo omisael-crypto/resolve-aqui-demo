@@ -158,14 +158,20 @@ async function loadAccount(){
    sb.from('sacola_orders').select('*').eq('provider_id',u).eq('status','accepted').order('created_at')]);
   S.open=o.data||[];S.mine=m.data||[]}
 }
-const FEE_TXT={open:'Procurando sacoleiro',accepted:'Sacoleiro a caminho',delivered:'Entregue',cancelled:'Cancelado'};
+const FEE_TXT={open:'Procurando sacoleiro',accepted:'Sacoleiro a caminho',delivered:'Entregue',completed:'Entregue',cancelled:'Cancelado'};
+function contato(o,who){
+ if(o.status!=='accepted')return '';
+ const cli=who==='cliente',nome=cli?o.provider_name:o.customer_name,d=String((cli?o.provider_phone:o.customer_phone)||'').replace(/\D/g,'');
+ if(!d)return '';
+ const n=d.length>11&&d.startsWith('55')?d:'55'+d;
+ return `<p style="margin-top:6px"><b>${cli?'Sacoleiro':'Cliente'}: ${esc(nome||'')}</b> · <a href="https://wa.me/${n}" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>`}
 function orderRow(o,who){
  const a=o.status==='open'&&who==='cliente'?`<button class="btn out sm" data-cancel="${o.id}">Cancelar</button>`:
   who==='aceitar'?`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`:
   who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button>`:'';
- return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store)}</h3><span class="pill ${o.status==='delivered'?'g':''}">${FEE_TXT[o.status]}</span></div>
+ return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store_name)}</h3><span class="pill ${o.status==='completed'?'g':''}">${FEE_TXT[o.status]}</span></div>
   <p style="white-space:pre-wrap">${esc(o.items)}</p>
-  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.fee_cents)}</p>${a?`<div style="margin-top:10px">${a}</div>`:''}</div>`}
+  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${contato(o,who)}${a?`<div style="margin-top:10px">${a}</div>`:''}</div>`}
 function orderSheet(){
  const a=S.addr;
  if(!a){toast('Adicione seu endereço primeiro.');return addrSheet()}
