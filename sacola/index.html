@@ -148,7 +148,46 @@ async function loadAccount(){
   if(!S.enroll){await sb.rpc('join_app_as_provider',{p_app:'sacola'});
    const e2=await sb.from('provider_enrollments').select('*').eq('provider_id',u).eq('app','sacola').maybeSingle();S.enroll=e2.data}
  }
+ S.orders=[];S.open=[];S.mine=[];
+ if(S.profile.wants_to_request){
+  const r=await sb.from('sacola_orders').select('*').eq('customer_id',u).order('created_at',{ascending:false}).limit(20);
+  S.orders=r.data||[]}
+ if(S.provider&&S.provider.status==='approved'){
+  const [o,m]=await Promise.all([
+   sb.from('sacola_orders').select('*').eq('status','open').neq('customer_id',u).order('created_at').limit(20),
+   sb.from('sacola_orders').select('*').eq('provider_id',u).eq('status','accepted').order('created_at')]);
+  S.open=o.data||[];S.mine=m.data||[]}
 }
+const FEE_TXT={open:'Procurando sacoleiro',accepted:'Sacoleiro a caminho',delivered:'Entregue',cancelled:'Cancelado'};
+function orderRow(o,who){
+ const a=o.status==='open'&&who==='cliente'?`<button class="btn out sm" data-cancel="${o.id}">Cancelar</button>`:
+  who==='aceitar'?`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`:
+  who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button>`:'';
+ return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store)}</h3><span class="pill ${o.status==='delivered'?'g':''}">${FEE_TXT[o.status]}</span></div>
+  <p style="white-space:pre-wrap">${esc(o.items)}</p>
+  <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.fee_cents)}</p>${a?`<div style="margin-top:10px">${a}</div>`:''}</div>`}
+function orderSheet(){
+ const a=S.addr;
+ if(!a){toast('Adicione seu endereço primeiro.');return addrSheet()}
+ const txt=`${a.street}${a.number?', '+a.number:''}${a.district?' · '+a.district:''} · ${a.city||'Ribeirão Preto'}`;
+ const s=sheet(`<h2>Novo pedido</h2>
+  <label for="o1">Onde comprar?</label><input id="o1" type="text" placeholder="Ex.: Mercado Dia, Farmácia…">
+  <label for="o2">O que comprar?</label><textarea id="o2" rows="4" placeholder="Ex.: 1 leite, 2 pães, 1 dipirona" style="width:100%"></textarea>
+  <p class="sub" style="margin:12px 0 0">Entrega em: ${esc(txt)}</p>
+  <p class="sub" style="margin:4px 0 0">Taxa de entrega: ${brl(1500)}. Os produtos você paga ao sacoleiro.</p>
+  <div id="om"></div><button class="btn" id="os" style="margin-top:14px">Pedir</button>`);
+ s.querySelector('#os').onclick=async()=>{
+  const st=s.querySelector('#o1').value.trim(),it=s.querySelector('#o2').value.trim();
+  if(st.length<2||it.length<2){s.querySelector('#om').innerHTML='<div class="err">Diga onde e o que comprar.</div>';return}
+  s.querySelector('#os').disabled=true;
+  const {error}=await sb.rpc('sacola_create_order',{p_store:st,p_items:it,p_address:txt});
+  if(error){s.querySelector('#om').innerHTML=`<div class="err">${esc(msg(error))}</div>`;s.querySelector('#os').disabled=false;return}
+  s.remove();await loadAccount();renderHome();toast('Pedido enviado!')};
+}
+async function orderAct(fn,id,ok){
+ const {error}=await sb.rpc(fn,{p_id:id});
+ if(error)toast(msg(error));else toast(ok);
+ await loadAccount();renderHome()}
 
 /* ---------- LOGIN ---------- */
 function renderLogin(mode='entrar',note=''){
@@ -251,7 +290,8 @@ function clienteHTML(first){
  const a=S.addr;
  return `<h1 style="font-size:24px">Olá${first?', '+esc(first):''}!</h1>
  <div class="hero"><h2>O que você precisa?</h2><p>Mercado, farmácia, padaria… um sacoleiro compra e leva até você.</p></div>
- <div class="card"><h3>Fazer um pedido <span class="pill" style="margin-left:6px">em breve</span></h3><p>Estamos preparando os pedidos. Seu cadastro já está pronto.</p></div>
+ <button class="btn" id="neworder" style="margin:14px 0">Fazer um pedido</button>
+ ${(S.orders||[]).length?'<h3 style="margin:8px 0">Meus pedidos</h3>'+S.orders.map(o=>orderRow(o,'cliente')).join(''):''}
  <div class="card"><h3>Endereço de entrega</h3>
   ${a?`<p>${esc(a.street)}${a.number?', '+esc(a.number):''}${a.district?' · '+esc(a.district):''} · ${esc(a.city)}</p><button class="btn link sm" id="addr" style="padding:0;margin-top:6px">Trocar endereço</button>`:`<p>Você ainda não adicionou.</p><button class="btn sm" id="addr" style="margin-top:10px">Adicionar endereço</button>`}
  </div>`;
@@ -270,6 +310,8 @@ function sacoleiroHTML(first){
   <div class="row"><div class="dot"></div><div class="t"><b>Chave Pix</b><span>Para receber seus ganhos. Em breve.</span></div></div>
   <div class="row"><div class="dot"></div><div class="t"><b>Aprovação</b><span>Depois de conferir seus dados</span></div></div>
  </div>
+ ${st==='approved'?`<h3 style="margin:8px 0">Pedidos abertos</h3>${S.open.length?S.open.map(o=>orderRow(o,'aceitar')).join(''):'<div class="card"><p>Nenhum pedido agora. Volte já já.</p></div>'}
+ ${S.mine.length?'<h3 style="margin:8px 0">Em andamento</h3>'+S.mine.map(o=>orderRow(o,'entregar')).join(''):''}`:''}
  ${e?`<div class="card"><h3>Seu nível: ${esc(e.level)}</h3><p>Limite de crédito inicial: ${brl(e.caution_limit_cents)}. Subindo de nível, o limite aumenta até R$ 500.</p></div>`:''}`;
 }
 function perfilHTML(){
@@ -287,6 +329,10 @@ function bindHome(){
   const {error}=await sb.from('profiles').update({full_name:n,phone:$('pp').value.trim()||null}).eq('id',S.user.id);
   if(error)return toast(msg(error));S.profile.full_name=n;S.profile.phone=$('pp').value.trim();toast('Salvo!');renderHome()};
  if($('addr'))$('addr').onclick=addrSheet;
+ if($('neworder'))$('neworder').onclick=orderSheet;
+ $app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>orderAct('sacola_cancel_order',b.dataset.cancel,'Pedido cancelado.'));
+ $app.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>orderAct('sacola_accept_order',b.dataset.accept,'Pedido aceito!'));
+ $app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>orderAct('sacola_finish_order',b.dataset.finish,'Entrega concluída!'));
  if($('docs'))$('docs').onclick=docsSheet;
 }
 function sheet(html){const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div>${html}</div>`;s.onclick=e=>{if(e.target===s)s.remove()};document.body.appendChild(s);return s}
