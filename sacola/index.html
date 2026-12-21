@@ -153,7 +153,7 @@ async function boot(){
  sb.auth.onAuthStateChange((ev,s)=>{ if(ev==='SIGNED_OUT'){S.user=null;renderLogin()} if(ev==='PASSWORD_RECOVERY'&&!document.getElementById('nova')){S.user=s.user;renderNovaSenha()} });
  const {data:{session}}=await sb.auth.getSession();
  if(session){S.user=session.user;if(RECUP)renderNovaSenha();else await route()}
- else renderLogin('entrar',LINK_RUIM?'<div class="err">Esse link não vale mais. Peça outro em "Esqueci a senha".</div>':'');
+ else renderLogin('entrar',LINK_RUIM?'<div class="err">Não deu para entrar. Tente de novo.</div>':'');
 }
 async function route(){
  $app.innerHTML='<div class="center">Carregando…</div>';
@@ -235,6 +235,8 @@ async function orderAct(fn,id,ok){
  await loadAccount();renderHome()}
 
 /* ---------- LOGIN ---------- */
+// Ligar (true) quando houver envio de e-mail proprio configurado no Supabase
+const EMAIL_ON=false;
 function renderLogin(mode='entrar',note=''){
  const novo=mode==='criar';
  $app.innerHTML=`<div class="screen">
@@ -259,7 +261,7 @@ function renderLogin(mode='entrar',note=''){
  $('sw').onclick=()=>renderLogin(novo?'entrar':'criar');
  if($('esq'))$('esq').onclick=()=>renderEsqueci($('em').value.trim());
  $('g').onclick=async()=>{
-  if(S.googleOn===false){$('msg').innerHTML='<div class="err">O login com Google ainda não foi ligado. Use o e-mail por enquanto.</div>';return}
+  if(S.googleOn===false){$('msg').innerHTML='<div class="err">O login com Google está fora do ar. Tente mais tarde.</div>';return}
   const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});
   if(error)$('msg').innerHTML=`<div class="err">${esc(msg(error))}</div>`};
  $('f').onsubmit=async e=>{e.preventDefault();
@@ -277,6 +279,7 @@ function renderLogin(mode='entrar',note=''){
    if(error){$('msg').innerHTML=`<div class="err">${esc(msg(error))}</div>`;$('go').disabled=false;return}
    S.user=data.user;route();
   }};
+ if(!EMAIL_ON){$('f').before($('msg'));$('f').remove();$app.querySelector('.or').remove();$('sw').remove()}
 }
 
 /* ---------- SENHA ---------- */
@@ -329,7 +332,7 @@ async function renderOnboarding(){
   <button class="choice" id="c2"><div class="ic">${ICON.moto}</div><div><b>Quero fazer compras e entregas</b><span>Ganhe dinheiro com seu tempo</span></div><i class="tick"></i></button>
   <label for="nm">Seu nome</label><input id="nm" type="text" value="${esc(nm)}" autocomplete="name" placeholder="Nome completo">
   <label for="ph">Celular com DDD</label><input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="(16) 99999-9999">
-  <label class="chk"><input type="checkbox" id="tm"><span>Li e aceito os termos de uso e a política de privacidade.</span></label>
+  <label class="chk"><input type="checkbox" id="tm"><span>Li e aceito os <a href="termos.html" target="_blank" rel="noopener">termos de uso</a> e a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
   <div id="msg"></div>
   <div class="grow"></div>
   <button class="btn" id="go">Continuar</button>
