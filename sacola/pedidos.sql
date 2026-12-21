@@ -51,3 +51,36 @@ begin
    where id = p_id and provider_id = auth.uid() and status = 'accepted';
   if not found then raise exception 'Pedido nao encontrado.'; end if;
 end $$;
+
+create or replace function public.sacola_cancel_order(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update sacola_orders set status = 'cancelled'
+   where id = p_id and customer_id = auth.uid() and status = 'open';
+  if not found then raise exception 'So da para cancelar pedido ainda aberto.'; end if;
+end $$;
+
+create or replace function public.sacola_release_order(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update sacola_orders set status = 'open', provider_id = null, accepted_at = null,
+    provider_name = null, provider_phone = null, customer_name = null, customer_phone = null
+   where id = p_id and provider_id = auth.uid() and status = 'accepted';
+  if not found then raise exception 'Pedido nao encontrado.'; end if;
+end $$;
+revoke all on function public.sacola_release_order(uuid) from public, anon;
+grant execute on function public.sacola_release_order(uuid) to authenticated;
+create or replace function public.apply_commission()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare pct numeric(5,2);
+begin
+  if new.status = 'completed' and old.status <> 'completed' then
+    select commission_pct into pct from app_settings where app = 'sacola';
+    if exists (select 1 from provider_enrollments where provider_id = new.provider_id and app = 'sacola' and trial_ends_at > now()) then
+      pct := 0;
+    end if;
+    new.commission_pct := pct;
+    new.commission_cents := round(new.service_fee_cents * pct / 100.0);
+  end if;
+  return new;
+end $$;

@@ -168,7 +168,7 @@ function contato(o,who){
 function orderRow(o,who){
  const a=o.status==='open'&&who==='cliente'?`<button class="btn out sm" data-cancel="${o.id}">Cancelar</button>`:
   who==='aceitar'?`<button class="btn sm" data-accept="${o.id}">Aceitar</button>`:
-  who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button>`:'';
+  who==='entregar'?`<button class="btn sm" data-finish="${o.id}">Entreguei</button> <button class="btn out sm" data-release="${o.id}">Desistir</button>`:'';
  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h3>${esc(o.store_name)}</h3><span class="pill ${o.status==='completed'?'g':''}">${FEE_TXT[o.status]}</span></div>
   <p style="white-space:pre-wrap">${esc(o.items)}</p>
   <p style="margin-top:6px">${esc(o.address_text)} · Entrega ${brl(o.service_fee_cents)}</p>${contato(o,who)}${a?`<div style="margin-top:10px">${a}</div>`:''}</div>`}
@@ -340,6 +340,7 @@ function bindHome(){
  if($('adm'))$('adm').onclick=()=>adminList(sheet('<h2>Aprovar sacoleiros</h2><p class="sub">Carregando…</p>'));
  $app.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>orderAct('sacola_cancel_order',b.dataset.cancel,'Pedido cancelado.'));
  $app.querySelectorAll('[data-accept]').forEach(b=>b.onclick=()=>orderAct('sacola_accept_order',b.dataset.accept,'Pedido aceito!'));
+ $app.querySelectorAll('[data-release]').forEach(b=>b.onclick=()=>{if(confirm('Desistir deste pedido?'))orderAct('sacola_release_order',b.dataset.release,'Pedido devolvido.')});
  $app.querySelectorAll('[data-finish]').forEach(b=>b.onclick=()=>orderAct('sacola_finish_order',b.dataset.finish,'Entrega concluída!'));
  if($('docs'))$('docs').onclick=docsSheet;
 }
