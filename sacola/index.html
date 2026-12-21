@@ -378,6 +378,13 @@ function docsSheet(){
   if(error){m(`<div class="err">${esc(msg(error))}</div>`);s.querySelector('#ds').disabled=false;return}
   s.remove();await loadAccount();renderHome();toast('Enviado! Vamos conferir.')};
 }
+// Atualiza os pedidos sozinho, sem atrapalhar quem está digitando
+setInterval(async()=>{
+ const livre=()=>S.user&&S.profile&&S.profile.onboarded_at&&S.tab==='inicio'&&!document.hidden&&!document.querySelector('.sheet');
+ if(!livre())return;
+ await loadAccount();
+ if(livre())renderHome();
+},20000);
 boot();
 </script>
 </body>
